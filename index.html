@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folioblox — Creative Director & Product Designer</title>
+  
+  <!-- Modern Clean Typography matching reference -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --card-bg: rgba(18, 18, 22, 0.65);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #FF5533;
+      --accent-hover: #ff6b4d;
+      --text-main: #FFFFFF;
+      --text-muted: #9E9EA7;
+      --text-subtle: #686873;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 4px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Fixed Fullscreen Canvas Background for Frame Scrubbing */
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Scroll progress bar indicator */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #ff3300, #ff6b4d);
+      z-index: 100;
+      transition: width 0.05s ease-out;
+    }
+
+    /* Minimal Preloader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #09090b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-text {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .loader-bar-bg {
+      width: 180px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .loader-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Sticky Navbar - Direct on background */
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - clamp(20px, 3.5vw, 56px));
+      max-width: 1680px;
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: none;
+      z-index: 50;
+      box-shadow: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-brand span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    /* Reference Style Button: Pill with Orange Circle Arrow */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      color: #09090b;
+      padding: 6px 6px 6px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 85, 51, 0.2);
+    }
+
+    .btn-pill-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-pill:hover .btn-pill-icon {
+      transform: translateX(2px);
+      background: var(--accent-hover);
+    }
+
+    /* Main Content Wrapper - Scroll Driven Animations */
+    .content-flow {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      overflow-x: clip;
+    }
+
+    .content-flow > section,
+    .content-flow > footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Ambient Low-Opacity Orange-Red Accents at select focal points */
+    .ambient-glow-point-1 {
+      position: absolute;
+      top: 6%;
+      right: -2%;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 80, 40, 0.08) 0%, rgba(255, 40, 70, 0.03) 40%, transparent 70%);
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ambient-glow-point-2 {
+      position: absolute;
+      top: 35%;
+      left: -5%;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 65, 30, 0.07) 0%, rgba(230, 35, 65, 0.025) 45%, transparent 70%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ambient-glow-point-3 {
+      position: absolute;
+      top: 66%;
+      right: 0%;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 85, 40, 0.075) 0%, rgba(255, 45, 45, 0.025) 40%, transparent 68%);
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ambient-glow-point-4 {
+      position: absolute;
+      top: 88%;
+      left: 6%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 70, 35, 0.07) 0%, rgba(240, 40, 60, 0.02) 42%, transparent 70%);
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 2.5vw, 40px);
+    }
+
+    /* Base Scroll Animated Element */
+    .scroll-anim {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-anim.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    /* SECTION 1: HERO */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 140px;
+      padding-bottom: 50px;
+    }
+
+    .hero-main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title {
+      font-size: clamp(3.4rem, 8vw, 7.2rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-right-callout {
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: none;
+    }
+
+    .quote-lead {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .quote-sub {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* 4 Numbered Pillars at bottom of Hero */
+    .hero-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+      padding-top: 24px;
+    }
+
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 0;
+      background: transparent;
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .pillar-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .pillar-number {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .pillar-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    /* SECTION 2: TRUSTED BY BRANDS */
+    .brands-section {
+      padding: 80px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      margin: 40px 0 100px 0;
+    }
+
+    .brands-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .brands-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      max-width: 180px;
+      line-height: 1.4;
+    }
+
+    .brands-logos {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: -0.01em;
+      transition: color 0.3s ease, transform 0.3s ease;
+      cursor: default;
+    }
+
+    .brand-logo-item:hover {
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .brand-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    /* SECTION 3: BEHIND THE DESIGNS */
+    .about-section {
+      padding: 100px 0 120px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: flex-start;
+    }
+
+    .about-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .about-heading {
+      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .about-right-card {
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      box-shadow: none;
+    }
+
+    .about-desc {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
+    }
+
+    .about-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      flex-wrap: wrap;
+    }
+
+    .action-subtext {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* SHARED PILL TAG */
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 24px;
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    /* SECTION: WORKFLOW PLAN */
+    .workflow-section {
+      padding: 100px 0 140px 0;
+      position: relative;
+    }
+
+    .workflow-header-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: flex-start;
+      margin-bottom: 60px;
+    }
+
+    .workflow-heading {
+      font-size: clamp(2.4rem, 4.6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .workflow-heading em {
+      font-style: italic;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .workflow-subtext {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      font-weight: 400;
+      padding-top: 8px;
+    }
+
+    /* Timeline Sprint Stage - Direct on background */
+    .workflow-timeline-stage {
+      position: relative;
+      width: 100%;
+      min-height: 380px;
+      padding: 30px 0 50px 0;
+    }
+
+    .timeline-grid-lines {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      pointer-events: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .grid-line {
+      border-right: 1px dashed rgba(255, 255, 255, 0.14);
+      height: 100%;
+    }
+
+    .grid-line:last-child {
+      border-right: none;
+    }
+
+    .timeline-steps-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 24px 0;
+    }
+
+    .step-track-row {
+      width: 100%;
+      display: flex;
+      position: relative;
+    }
+
+    .workflow-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px 10px 20px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    .workflow-step-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .step-icon {
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.9;
+    }
+
+    .step-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.95);
+      letter-spacing: 0.02em;
+    }
+
+    /* Staggered left margins matching reference */
+    .row-1 { padding-left: 2%; }
+    .row-2 { padding-left: 10%; }
+    .row-3 { padding-left: 28%; }
+    .row-4 { padding-left: 52%; }
+    .row-5 { padding-left: 56%; }
+    .row-6 { padding-left: 76%; }
+
+    .workflow-footer-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 36px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 960px;
+    }
+
+    .note-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* SECTION: COLOR PALETTE */
+    .palette-section {
+      padding: 100px 0 140px 0;
+      position: relative;
+    }
+
+    .palette-heading {
+      font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      max-width: 1100px;
+      margin-bottom: 50px;
+    }
+
+    .palette-stage-interactive {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 40px 0;
+    }
+
+    /* Central Multi-Segmented Orbital Ring */
+    .palette-dial-center {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dial-svg-ring {
+      width: 100%;
+      height: 100%;
+      animation: spinDialSlow 36s linear infinite;
+    }
+
+    @keyframes spinDialSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Floating Palette Swatch Cards (directly on background, no blur card) */
+    .palette-cards-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .palette-inspect-card {
+      position: absolute;
+      pointer-events: auto;
+      width: 290px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .palette-inspect-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .palette-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .swatch-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .color-swatch-chip {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .swatch-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .card-caret {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .swatch-desc {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .swatch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .swatch-table tr {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .swatch-table td {
+      padding: 6px 0;
+    }
+
+    .swatch-table td:last-child {
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    /* Precise Card Placements around Circular Dial */
+    .card-pos-top-right {
+      top: 4%;
+      right: 8%;
+    }
+
+    .card-pos-left {
+      top: 28%;
+      left: 6%;
+    }
+
+    .card-pos-bottom-right {
+      bottom: 6%;
+      right: 10%;
+    }
+
+    .card-pos-bottom-left {
+      bottom: 4%;
+      left: 10%;
+    }
+
+    /* SECTION 4: FEATURED PROJECTS */
+    .projects-section {
+      padding: 80px 0 160px 0;
+    }
+
+    .section-header-compact {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .section-title-compact {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .project-card {
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-radius: 0;
+      overflow: visible;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: none;
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.05);
+    }
+
+    .project-info {
+      padding: 20px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .project-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .project-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* SECTION 5: READY TO GROW & SCALE (CONTACT / ONBOARDING) */
+    .scale-section {
+      padding: 60px 0 160px 0;
+    }
+
+    .scale-card {
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+      position: relative;
+    }
+
+    .scale-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 36px;
+      margin-bottom: clamp(48px, 6vw, 80px);
+      flex-wrap: wrap;
+    }
+
+    .scale-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scale-title-line {
+      font-size: clamp(2.8rem, 6.5vw, 5.8rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .scale-title-line.grow-text {
+      color: #FFFFFF;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.35);
+    }
+
+    .scale-header-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .talk-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .scale-subhead {
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: rgba(255, 255, 255, 0.95);
+      text-transform: uppercase;
+    }
+
+    /* Minimalist Underline Form (matches reference image) */
+    .scale-form {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px 64px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .form-group label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 12px 0 14px 0;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 0;
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-bottom-color: var(--accent);
+      box-shadow: 0 1px 0 var(--accent);
+    }
+
+    .form-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 16px;
+    }
+
+    .scale-btn-submit {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 40px 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-copy {
+      font-size: 0.88rem;
+      color: var(--text-subtle);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 992px) {
+      .hero-main-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .scale-header {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .workflow-header-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .palette-stage-interactive {
+        flex-direction: column;
+        gap: 40px;
+        min-height: auto;
+      }
+
+      .palette-cards-layer {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        width: 100%;
+        margin-top: 40px;
+      }
+
+      .palette-inspect-card {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        width: calc(100% - 32px);
+        padding: 10px 18px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brands-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brands-logos {
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="progress-bar"></div>
+
+  <!-- Minimal Loader -->
+  <div id="loader">
+    <div class="loader-text" id="loader-percent">Loading 0%</div>
+    <div class="loader-bar-bg">
+      <div class="loader-bar-fill" id="loader-fill"></div>
+    </div>
+  </div>
+
+  <!-- Fixed 3D Video Scrub Canvas -->
+  <div id="canvas-container">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- Sticky Navbar (matches reference) -->
+  <header class="navbar">
+    <a href="#hero" class="nav-brand">
+      <span></span>
+      Folioblox
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#workflow">Workflow</a></li>
+      <li><a href="#palette">Palette</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn-pill">
+      Get in touch
+      <span class="btn-pill-icon">→</span>
+    </a>
+  </header>
+
+  <!-- Content Flow with Scroll-Driven Animations -->
+  <main class="content-flow">
+    <!-- Ambient Low-Opacity Orange-Red Accents at select focal points -->
+    <div class="ambient-glow-point-1" aria-hidden="true"></div>
+    <div class="ambient-glow-point-2" aria-hidden="true"></div>
+    <div class="ambient-glow-point-3" aria-hidden="true"></div>
+    <div class="ambient-glow-point-4" aria-hidden="true"></div>
+    
+    <!-- SECTION 1: HERO -->
+    <section class="hero-section container" id="hero">
+      <div class="hero-main-grid">
+        <div class="hero-left scroll-anim delay-1 in-view">
+          <span class="hero-subtitle">Hey, I'm a</span>
+          <h1 class="hero-title">Creative<br>Director</h1>
+        </div>
+
+        <div class="hero-right-callout scroll-anim delay-2 in-view">
+          <h2 class="quote-lead">Great design should feel invisible.</h2>
+          <p class="quote-sub">From logo to language, I build brands that connect and convert.</p>
+        </div>
+      </div>
+
+      <!-- 4 Pillars at bottom of hero card -->
+      <div class="hero-pillars-grid">
+        <div class="pillar-item scroll-anim delay-1 in-view">
+          <span class="pillar-number">#01</span>
+          <span class="pillar-title">Brand Strategy</span>
+        </div>
+        <div class="pillar-item scroll-anim delay-2 in-view">
+          <span class="pillar-number">#02</span>
+          <span class="pillar-title">Brand Identity Design</span>
+        </div>
+        <div class="pillar-item scroll-anim delay-3 in-view">
+          <span class="pillar-number">#03</span>
+          <span class="pillar-title">Packaging Design</span>
+        </div>
+        <div class="pillar-item scroll-anim delay-4 in-view">
+          <span class="pillar-number">#04</span>
+          <span class="pillar-title">Creative Direction</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TRUSTED BY BRANDS -->
+    <section class="brands-section">
+      <div class="container brands-inner">
+        <div class="brands-label scroll-anim">
+          Trusted by Brands I've Helped Shape
+        </div>
+        <div class="brands-logos">
+          
+          <!-- Supa Blox -->
+          <div class="brand-logo-item scroll-anim delay-1">
+            <span class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3" fill="currentColor"/>
+              </svg>
+            </span>
+            Supa Blox
+          </div>
+
+          <!-- Hype Blox -->
+          <div class="brand-logo-item scroll-anim delay-2">
+            <span class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 3h12l-6 8 6 8H6l6-8-6-8z"/>
+              </svg>
+            </span>
+            Hype Blox
+          </div>
+
+          <!-- Frame Blox -->
+          <div class="brand-logo-item scroll-anim delay-3">
+            <span class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3a9 9 0 0 1 0 18v-18z" fill="currentColor"/>
+              </svg>
+            </span>
+            Frame Blox
+          </div>
+
+          <!-- Ultra Blox -->
+          <div class="brand-logo-item scroll-anim delay-4">
+            <span class="brand-icon">
+              <svg width="20" height="14" viewBox="0 0 24 16" fill="currentColor">
+                <rect x="2" y="3" width="20" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                <circle cx="8" cy="8" r="3"/>
+              </svg>
+            </span>
+            Ultra Blox
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BEHIND THE DESIGNS -->
+    <section class="about-section container" id="about">
+      <div class="about-grid">
+        <div class="about-left scroll-anim">
+          <span class="about-tag">Behind the Designs</span>
+          <h2 class="about-heading">Shaping Experiences That Make Life Simpler</h2>
+        </div>
+
+        <div class="about-right-card scroll-anim delay-2">
+          <p class="about-desc">
+            I'm a product designer focused on building clean, intuitive interfaces that solve real-world problems.
+          </p>
+          <div class="about-action-row">
+            <span class="action-subtext">Let's Build Something<br>Meaningful Together</span>
+            <a href="#contact" class="btn-pill">
+              Get in touch
+              <span class="btn-pill-icon">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: WORKFLOW PLAN (from reference image) -->
+    <section class="workflow-section container" id="workflow">
+      <div class="pill-tag scroll-anim">
+        <span class="tag-dot"></span>
+        WORKFLOW PLAN
+      </div>
+
+      <div class="workflow-header-grid">
+        <h2 class="workflow-heading scroll-anim">
+          A focused <em>two-week</em> design sprint from idea to visual concept.
+        </h2>
+        <p class="workflow-subtext scroll-anim delay-1">
+          This concept was developed as a focused two-week design sprint — from product positioning and visual research to landing page structure, interface mockups and final Behance presentation. The process combined AI-assisted exploration with hands-on art direction, layout design and visual refinement.
+        </p>
+      </div>
+
+      <!-- Timeline sprint tracks on background -->
+      <div class="workflow-timeline-stage scroll-anim delay-2">
+        <div class="timeline-grid-lines">
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+        </div>
+
+        <div class="timeline-steps-wrap">
+          <!-- Step 1 -->
+          <div class="step-track-row row-1">
+            <div class="workflow-step-pill">
+              <span class="step-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </span>
+              <span>Research & references</span>
+              <span class="step-badge">1 day</span>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-track-row row-2">
+            <div class="workflow-step-pill">
+              <span class="step-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+                </svg>
+              </span>
+              <span>Product positioning</span>
+              <span class="step-badge">1 day</span>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-track-row row-3">
+            <div class="workflow-step-pill">
+              <span class="step-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="3" y1="9" x2="21" y2="9"/>
+                  <line x1="9" y1="21" x2="9" y2="9"/>
+                </svg>
+              </span>
+              <span>Landing page structure</span>
+              <span class="step-badge">1 day</span>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-track-row row-4">
+            <div class="workflow-step-pill">
+              <span class="step-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </span>
+              <span>Visual direction</span>
+              <span class="step-badge">2 days</span>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="step-track-row row-5">
+            <div class="workflow-step-pill">
+              <span class="step-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </span>
+              <span>AI concept exploration</span>
+              <span class="step-badge">2 days</span>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="step-track-row row-6">
+            <div class="workflow-step-pill">
+              <span class="step-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                  <polyline points="2 17 12 22 22 17"/>
+                  <polyline points="2 12 12 17 22 12"/>
+                </svg>
+              </span>
+              <span>UI design</span>
+              <span class="step-badge">3 days</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-footer-note">
+          <span class="note-dot"></span>
+          <span>A structured two-week workflow helped turn an AI SaaS idea into a polished landing page concept with a clear narrative, premium visual language and detailed interface presentation.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: COLOR PALETTE (from reference image) -->
+    <section class="palette-section container" id="palette">
+      <div class="pill-tag scroll-anim">
+        <span class="tag-dot"></span>
+        COLOR PALETTE
+      </div>
+
+      <h2 class="palette-heading scroll-anim">
+        The palette supports focus, premium feel and the idea of an intelligent AI-powered workspace.
+      </h2>
+
+      <!-- Interactive Spectrum Orbital Dial with Floating Swatches directly on background -->
+      <div class="palette-stage-interactive scroll-anim delay-2">
+        
+        <!-- Central Spectrum Dial -->
+        <div class="palette-dial-center">
+          <svg class="dial-svg-ring" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="4 6"/>
+            <circle cx="100" cy="100" r="76" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="60" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            
+            <!-- Segment Arcs -->
+            <path d="M 100 10 A 90 90 0 0 1 178 55" stroke="#F4F6FB" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="178" cy="55" r="5" fill="#FFFFFF" filter="drop-shadow(0 0 8px #FFFFFF)"/>
+
+            <path d="M 178 55 A 90 90 0 0 1 190 100" stroke="#3B82F6" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="190" cy="100" r="5" fill="#3B82F6" filter="drop-shadow(0 0 10px #3B82F6)"/>
+
+            <path d="M 190 100 A 90 90 0 0 1 145 178" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="145" cy="178" r="4.5" fill="#1E293B"/>
+
+            <path d="M 145 178 A 90 90 0 0 1 55 178" stroke="#334155" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="55" cy="178" r="4.5" fill="#3B82F6" filter="drop-shadow(0 0 6px #3B82F6)"/>
+
+            <path d="M 55 178 A 90 90 0 0 1 10 100" stroke="#0E131F" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="10" cy="100" r="4.5" fill="#64748B"/>
+
+            <path d="M 10 100 A 90 90 0 0 1 100 10" stroke="#64748B" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="100" cy="10" r="5.5" fill="#F4F6FB" filter="drop-shadow(0 0 8px #FFFFFF)"/>
+          </svg>
+        </div>
+
+        <!-- 4 Floating Inspection Swatch Cards (directly on background) -->
+        <div class="palette-cards-layer">
+          
+          <!-- Card 1: Soft White (Top Right) -->
+          <div class="palette-inspect-card card-pos-top-right">
+            <div class="palette-card-header">
+              <div class="swatch-title-wrap">
+                <span class="color-swatch-chip" style="background: #F4F6FB; box-shadow: 0 0 10px rgba(244, 246, 251, 0.4);"></span>
+                <span class="swatch-title">Soft White</span>
+              </div>
+              <span class="card-caret">↗</span>
+            </div>
+            <p class="swatch-desc">Primary typography and high-contrast focal headlines for crisp optical clarity.</p>
+            <table class="swatch-table">
+              <tr>
+                <td>HEX</td>
+                <td>#F4F6FB</td>
+                <td>100%</td>
+              </tr>
+              <tr>
+                <td>RGB</td>
+                <td>244 246 251</td>
+                <td>100%</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Card 2: Dark Accent (Left) -->
+          <div class="palette-inspect-card card-pos-left">
+            <div class="palette-card-header">
+              <div class="swatch-title-wrap">
+                <span class="color-swatch-chip" style="background: #0E131F; border-color: rgba(255,255,255,0.3);"></span>
+                <span class="swatch-title">Dark Accent</span>
+              </div>
+              <span class="card-caret">↗</span>
+            </div>
+            <p class="swatch-desc">Used for subtle boundary contrast, secondary UI surfaces and structural borders.</p>
+            <table class="swatch-table">
+              <tr>
+                <td>HEX</td>
+                <td>#0E131F</td>
+                <td>100%</td>
+              </tr>
+              <tr>
+                <td>RGB</td>
+                <td>14 19 31</td>
+                <td>100%</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Card 3: Deep Background (Bottom Right) -->
+          <div class="palette-inspect-card card-pos-bottom-right">
+            <div class="palette-card-header">
+              <div class="swatch-title-wrap">
+                <span class="color-swatch-chip" style="background: #060910; border-color: rgba(255,255,255,0.25);"></span>
+                <span class="swatch-title">Deep Background</span>
+              </div>
+              <span class="card-caret">↗</span>
+            </div>
+            <p class="swatch-desc">Main canvas tone for distraction-free immersion in intelligent workflows.</p>
+            <table class="swatch-table">
+              <tr>
+                <td>HEX</td>
+                <td>#060910</td>
+                <td>100%</td>
+              </tr>
+              <tr>
+                <td>RGB</td>
+                <td>6 9 16</td>
+                <td>100%</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Card 4: Electric Blue (Bottom Left) -->
+          <div class="palette-inspect-card card-pos-bottom-left">
+            <div class="palette-card-header">
+              <div class="swatch-title-wrap">
+                <span class="color-swatch-chip" style="background: #3B82F6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);"></span>
+                <span class="swatch-title">Electric Accent</span>
+              </div>
+              <span class="card-caret">↗</span>
+            </div>
+            <p class="swatch-desc">Interactive signals, cursor states and AI intelligence indicators.</p>
+            <table class="swatch-table">
+              <tr>
+                <td>HEX</td>
+                <td>#3B82F6</td>
+                <td>100%</td>
+              </tr>
+              <tr>
+                <td>RGB</td>
+                <td>59 130 246</td>
+                <td>100%</td>
+              </tr>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: FEATURED PROJECTS (from bottom of reference image) -->
+    <section class="projects-section container" id="projects">
+      <div class="section-header-compact scroll-anim">
+        <div>
+          <span class="about-tag">Selected Works</span>
+          <h2 class="section-title-compact">Crafted with Purpose</h2>
+        </div>
+        <a href="projects.html" class="btn-pill">
+          View All Projects (6)
+          <span class="btn-pill-icon">→</span>
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Coat Hanger Design -->
+        <article class="project-card scroll-anim delay-1">
+          <div class="project-thumb">
+            <img src="assets/project1.jpg" alt="Aura Hanger Architectural Design" loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-tag">Industrial & Spatial</span>
+            <h3 class="project-name">Aura Minimal Rail</h3>
+            <p class="project-sub">Precision-sculpted architectural hangers fusing walnut hardwood and matte alloy.</p>
+          </div>
+        </article>
+
+        <!-- Project 2: Wireless Headphones -->
+        <article class="project-card scroll-anim delay-2">
+          <div class="project-thumb">
+            <img src="assets/project2.jpg" alt="Axel Sound Wireless Headphones" loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-tag">Hardware Engineering</span>
+            <h3 class="project-name">Axel Sound ANC</h3>
+            <p class="project-sub">Acoustic clarity wrapped in tactile ergonomics and seamless noise cancellation.</p>
+          </div>
+        </article>
+
+        <!-- Project 3: Cosmetic Bottle -->
+        <article class="project-card scroll-anim delay-3">
+          <div class="project-thumb">
+            <img src="assets/project3.jpg" alt="Luna Botanicals Packaging Design" loading="lazy">
+          </div>
+          <div class="project-info">
+            <span class="project-tag">Packaging & Identity</span>
+            <h3 class="project-name">Luna Botanicals</h3>
+            <p class="project-sub">Sustainable amber glassware and luxury typographic treatment for clean skincare.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: READY TO GROW & SCALE (CONTACT / ONBOARDING) -->
+    <section class="scale-section container" id="contact">
+      <div class="scale-card scroll-anim">
+        
+        <div class="scale-header">
+          <div class="scale-title-wrap">
+            <h2 class="scale-title-line">READY TO</h2>
+            <h2 class="scale-title-line grow-text">GROW</h2>
+          </div>
+
+          <div class="scale-header-right">
+            <span class="talk-badge">[ LET'S TALK ]</span>
+            <h3 class="scale-subhead">& SCALE YOUR<br>COMPANY?</h3>
+          </div>
+        </div>
+
+        <form class="scale-form" onsubmit="event.preventDefault(); alert('Thank you! Your inquiry has been received.');">
+          <div class="form-grid">
+            
+            <!-- Row 1 -->
+            <div class="form-group scroll-anim delay-1">
+              <label for="form-name">YOUR NAME*</label>
+              <input type="text" id="form-name" name="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group scroll-anim delay-1">
+              <label for="form-number">YOUR NUMBER*</label>
+              <input type="tel" id="form-number" name="number" placeholder="+1 (555) 000-0000" required>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="form-group scroll-anim delay-2">
+              <label for="form-email">YOUR EMAIL*</label>
+              <input type="email" id="form-email" name="email" placeholder="john@company.com" required>
+            </div>
+
+            <div class="form-group scroll-anim delay-2">
+              <label for="form-business-time">HOW LONG HAVE YOU BEEN IN BUSINESS?</label>
+              <input type="text" id="form-business-time" name="business-time" placeholder="e.g. 2-5 years">
+            </div>
+
+            <!-- Row 3 -->
+            <div class="form-group scroll-anim delay-3">
+              <label for="form-challenge">WHAT'S YOUR BIGGEST CHALLENGE IN SCALING RIGHT NOW?</label>
+              <input type="text" id="form-challenge" name="challenge" placeholder="Select or write your key bottleneck...">
+            </div>
+
+            <div class="form-group scroll-anim delay-3">
+              <label for="form-marketing-spend">HOW MUCH DO YOU SPEND ON MARKETING EACH MONTH?</label>
+              <input type="text" id="form-marketing-spend" name="marketing-spend" placeholder="e.g. $10k - $50k/month">
+            </div>
+
+            <!-- Row 4 -->
+            <div class="form-group scroll-anim delay-4">
+              <label for="form-revenue">WHAT'S YOUR ESTIMATED ANNUAL REVENUE?</label>
+              <input type="text" id="form-revenue" name="revenue" placeholder="e.g. $1M - $5M">
+            </div>
+
+            <div class="form-group scroll-anim delay-4">
+              <label for="form-paid-ads">ARE YOU RUNNING PAID ADS RIGHT NOW?</label>
+              <input type="text" id="form-paid-ads" name="paid-ads" placeholder="Yes / No">
+            </div>
+
+          </div>
+
+          <div class="form-submit-row scroll-anim delay-4">
+            <button type="submit" class="btn-pill scale-btn-submit">
+              Submit Inquiry
+              <span class="btn-pill-icon">→</span>
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Minimalist Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        © 2026 Folioblox. All visual rights reserved.
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Back to top ↑</a>
+        <a href="https://x.com" target="_blank" rel="noopener">Twitter / X</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ========================================================
+       300-FRAME SMOOTH SCROLL SCRUBBING ENGINE
+       ======================================================== */
+    const TOTAL_FRAMES = 300;
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const loader = document.getElementById('loader');
+    const loaderPercent = document.getElementById('loader-percent');
+    const loaderFill = document.getElementById('loader-fill');
+    const progressBar = document.getElementById('progress-bar');
+
+    const images = [];
+    let loadedCount = 0;
+    let targetFrame = 0;
+    let currentFrame = 0;
+    let isInitialRendered = false;
+
+    function getFrameSrc(index) {
+      const frameNumber = String(index + 1).padStart(3, '0');
+      return `frames/ezgif-frame-${frameNumber}.jpg`;
+    }
+
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+    let dpr = 1;
+
+    function resizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasWidth = window.innerWidth;
+      canvasHeight = window.innerHeight;
+      
+      canvas.width = canvasWidth * dpr;
+      canvas.height = canvasHeight * dpr;
+      
+      ctx.scale(dpr, dpr);
+      renderFrame(Math.round(currentFrame));
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function renderFrame(index) {
+      const img = images[index];
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+      const imgWidth = img.naturalWidth;
+      const imgHeight = img.naturalHeight;
+      const hRatio = canvasWidth / imgWidth;
+      const vRatio = canvasHeight / imgHeight;
+      const ratio = Math.max(hRatio, vRatio);
+
+      const drawWidth = imgWidth * ratio;
+      const drawHeight = imgHeight * ratio;
+      const drawX = (canvasWidth - drawWidth) / 2;
+      const drawY = (canvasHeight - drawHeight) / 2;
+
+      ctx.drawImage(img, 0, 0, imgWidth, imgHeight, drawX, drawY, drawWidth, drawHeight);
+    }
+
+    // Scroll progress calculations
+    function updateScrollState() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      
+      // Target frame linked directly to overall document scroll
+      targetFrame = progress * (TOTAL_FRAMES - 1);
+      
+      // Update top progress bar
+      if (progressBar) {
+        progressBar.style.width = `${(progress * 100).toFixed(1)}%`;
+      }
+    }
+
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+
+    // Smooth inertia lerp loop (60/120fps)
+    function loop() {
+      const delta = targetFrame - currentFrame;
+      if (Math.abs(delta) > 0.001) {
+        currentFrame += delta * 0.085;
+      } else {
+        currentFrame = targetFrame;
+      }
+
+      const frameIndex = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(currentFrame)));
+      renderFrame(frameIndex);
+
+      requestAnimationFrame(loop);
+    }
+
+    // Preload all 300 frames seamlessly
+    function preloadImages() {
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        const img = new Image();
+        img.src = getFrameSrc(i);
+
+        img.onload = () => {
+          loadedCount++;
+          const percent = Math.floor((loadedCount / TOTAL_FRAMES) * 100);
+          loaderPercent.textContent = `Loading ${percent}%`;
+          loaderFill.style.width = `${percent}%`;
+
+          if (i === 0 && !isInitialRendered) {
+            isInitialRendered = true;
+            resizeCanvas();
+          }
+
+          if (loadedCount === TOTAL_FRAMES) {
+            setTimeout(() => {
+              loader.classList.add('hidden');
+            }, 200);
+          }
+        };
+
+        img.onerror = () => {
+          loadedCount++;
+          if (loadedCount === TOTAL_FRAMES) {
+            loader.classList.add('hidden');
+          }
+        };
+
+        images.push(img);
+      }
+    }
+
+    /* ========================================================
+       CONTENT SCROLL-TRIGGERED REVEAL OBSERVER
+       ======================================================== */
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.scroll-anim').forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    // Boot
+    preloadImages();
+    resizeCanvas();
+    updateScrollState();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
