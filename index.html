@@ -712,6 +712,256 @@
       flex-shrink: 0;
     }
 
+    /* ========================================================
+       SECTION: ENGINEERING TRACK RECORD (EXPERIENCE TIMELINE)
+       ======================================================== */
+    .experience-section {
+      padding: 110px 0 140px 0;
+      position: relative;
+    }
+
+    .experience-header-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: flex-start;
+      margin-bottom: 70px;
+    }
+
+    .experience-heading {
+      font-size: clamp(2.4rem, 4.6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .experience-subtext {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 10px;
+    }
+
+    .experience-timeline {
+      position: relative;
+      padding-left: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Vertical glowing track */
+    .experience-timeline::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      left: 11px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent) 0%, rgba(255, 85, 51, 0.35) 60%, rgba(255, 255, 255, 0.05) 100%);
+    }
+
+    .experience-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Glowing timeline node */
+    .experience-node {
+      position: absolute;
+      top: 32px;
+      left: -36px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #09090b;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(255, 85, 51, 0.45);
+      z-index: 2;
+    }
+
+    .experience-node::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .experience-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px 36px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 85, 51, 0.35), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .experience-card:hover {
+      border-color: rgba(255, 85, 51, 0.35);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 85, 51, 0.1);
+    }
+
+    .experience-card:hover::before {
+      opacity: 1;
+    }
+
+    .experience-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .experience-role-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .experience-company-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .experience-company-name {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .experience-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .experience-type-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .experience-type-pill.accent {
+      background: rgba(255, 85, 51, 0.12);
+      border-color: rgba(255, 85, 51, 0.35);
+      color: #FF5533;
+    }
+
+    .experience-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 10px #10B981;
+      display: inline-block;
+      animation: pulseGreen 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .experience-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0 22px 0;
+    }
+
+    .experience-bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
+    }
+
+    .experience-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .experience-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .experience-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
+    }
+
+    .experience-card:hover .experience-tag {
+      color: rgba(255, 255, 255, 0.8);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
     /* SECTION: COLOR PALETTE */
     .palette-section {
       padding: 100px 0 140px 0;
@@ -728,140 +978,149 @@
       margin-bottom: 50px;
     }
 
-    .palette-stage-interactive {
+    /* ========================================================
+       SECTION: CORE ARCHITECTURE & TECH STACK GRID
+       ======================================================== */
+    .architecture-stage {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin: 48px 0 20px 0;
       position: relative;
-      width: 100%;
-      min-height: 540px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 40px 0;
+      z-index: 2;
     }
 
-    /* Central Multi-Segmented Orbital Ring */
-    .palette-dial-center {
-      position: relative;
-      width: 320px;
-      height: 320px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .dial-svg-ring {
-      width: 100%;
-      height: 100%;
-      animation: spinDialSlow 36s linear infinite;
-    }
-
-    @keyframes spinDialSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* Floating Palette Swatch Cards (directly on background, no blur card) */
-    .palette-cards-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .palette-inspect-card {
-      position: absolute;
-      pointer-events: auto;
-      width: 290px;
-      padding: 18px 22px;
-      border-radius: 18px;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    .architecture-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 30px 32px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      gap: 14px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
     }
 
-    .palette-inspect-card:hover {
-      border-color: var(--accent);
+    .architecture-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .architecture-card:hover {
+      border-color: rgba(255, 85, 51, 0.35);
       transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 24px rgba(255, 85, 51, 0.12);
     }
 
-    .palette-card-header {
+    .architecture-card:hover::before {
+      opacity: 1;
+    }
+
+    .architecture-card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .swatch-title-wrap {
+    .architecture-title-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .color-swatch-chip {
-      width: 14px;
-      height: 14px;
+    .discipline-dot {
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      flex-shrink: 0;
     }
 
-    .swatch-title {
-      font-size: 0.95rem;
+    .architecture-title {
+      font-size: 1.25rem;
       font-weight: 700;
       color: #FFFFFF;
       letter-spacing: -0.01em;
     }
 
-    .card-caret {
-      font-size: 0.8rem;
+    .architecture-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .architecture-desc {
+      font-size: 0.92rem;
+      line-height: 1.55;
       color: var(--text-muted);
     }
 
-    .swatch-desc {
-      font-size: 0.8rem;
-      line-height: 1.45;
-      color: var(--text-muted);
-    }
-
-    .swatch-table {
+    .architecture-spec-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.74rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .architecture-spec-table tr {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .architecture-spec-table td {
+      padding: 8px 0;
+    }
+
+    .architecture-spec-table td:first-child {
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      width: 90px;
+    }
+
+    .architecture-spec-table td:last-child {
       color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
     }
 
-    .swatch-table tr {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    .stack-tags-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .swatch-table td {
-      padding: 6px 0;
+    .stack-tag-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
     }
 
-    .swatch-table td:last-child {
-      text-align: right;
-      color: var(--text-muted);
-    }
-
-    /* Precise Card Placements around Circular Dial */
-    .card-pos-top-right {
-      top: 4%;
-      right: 8%;
-    }
-
-    .card-pos-left {
-      top: 28%;
-      left: 6%;
-    }
-
-    .card-pos-bottom-right {
-      bottom: 6%;
-      right: 10%;
-    }
-
-    .card-pos-bottom-left {
-      bottom: 4%;
-      left: 10%;
+    .architecture-card:hover .stack-tag-pill {
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
     /* SECTION 4: FEATURED PROJECTS */
@@ -1164,28 +1423,15 @@
         gap: 30px;
       }
 
-      .palette-stage-interactive {
-        flex-direction: column;
-        gap: 40px;
-        min-height: auto;
-      }
-
-      .palette-cards-layer {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      .architecture-stage {
+        grid-template-columns: 1fr;
         gap: 20px;
-        width: 100%;
-        margin-top: 40px;
       }
 
-      .palette-inspect-card {
-        position: relative;
-        top: auto !important;
-        left: auto !important;
-        right: auto !important;
-        bottom: auto !important;
-        width: 100%;
+      .experience-header-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-bottom: 48px;
       }
     }
 
@@ -1197,6 +1443,30 @@
 
       .nav-links {
         display: none;
+      }
+
+      .experience-timeline {
+        padding-left: 28px;
+      }
+
+      .experience-timeline::before {
+        left: 7px;
+      }
+
+      .experience-node {
+        left: -28px;
+        width: 18px;
+        height: 18px;
+        top: 26px;
+      }
+
+      .experience-node::after {
+        width: 6px;
+        height: 6px;
+      }
+
+      .experience-card {
+        padding: 24px 20px;
       }
 
       .hero-pillars-grid {
@@ -1242,6 +1512,7 @@
       <li><a href="#hero">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#workflow">Workflow</a></li>
+      <li><a href="#experience">Track Record</a></li>
       <li><a href="#palette">Stack</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -1360,10 +1631,10 @@
 
         <div class="about-right-card scroll-anim delay-2">
           <p class="about-desc">
-            I engineer at the intersection of full-stack development, offensive & defensive cybersecurity, and autonomous AI automation. Grounded in rigorous DSA problem-solving and modern UI/UX craftsmanship, I build resilient, mission-critical software built to scale and defend. Anchored by daily physical fitness and self-mastery, I bring unwavering focus to every venture.
+            Full-stack engineer and AI architect specializing in scalable distributed systems and offensive security. Grounded in algorithmic precision and modern UI/UX craftsmanship to ship resilient, production-ready software.
           </p>
           <div class="about-action-row">
-            <span class="action-subtext">Building Resilient Systems<br>& Next-Gen Startups</span>
+            <span class="action-subtext">Scalable Systems<br>& AI Ventures</span>
             <a href="#contact" class="btn-pill">
               Let's connect
               <span class="btn-pill-icon">→</span>
@@ -1382,10 +1653,10 @@
 
       <div class="workflow-header-grid">
         <h2 class="workflow-heading scroll-anim">
-          A disciplined <em>two-week</em> sprint from threat modeling and architecture to production deployment.
+          Disciplined <em>two-week</em> sprints from architecture to deployment.
         </h2>
         <p class="workflow-subtext scroll-anim delay-1">
-          Every venture is developed through a battle-tested lifecycle — from system architecture, database schema, and competitive DSA algorithmic optimization to adversarial penetration testing, autonomous AI agent pipelines, and high-fidelity UI/UX execution.
+          A rapid, security-first delivery model — from system design and threat modeling to high-throughput implementation and production launch.
         </p>
       </div>
 
@@ -1488,152 +1759,333 @@
 
         <div class="workflow-footer-note">
           <span class="note-dot"></span>
-          <span>A battle-tested two-week engineering methodology that bridges algorithmic efficiency and intuitive product design to deliver hardened, scalable systems with relentless speed.</span>
+          <span>A focused engineering sprint delivering production-grade systems from concept to launch with speed and precision.</span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: COLOR PALETTE (from reference image) -->
+    <!-- SECTION: ENGINEERING TRACK RECORD (EXPERIENCE TIMELINE) -->
+    <section class="experience-section container" id="experience">
+      <div class="experience-header-grid">
+        <div class="scroll-anim">
+          <div class="pill-tag">
+            <span class="tag-dot"></span>
+            ENGINEERING TRACK RECORD
+          </div>
+          <h2 class="experience-heading">
+            Venture Architecture, Technical Leadership & Applied Systems
+          </h2>
+        </div>
+        <div class="scroll-anim delay-1">
+          <p class="experience-subtext">
+            From founding autonomous AI platforms to driving full-stack engineering sprints, modular microservices delivery, and technical community leadership.
+          </p>
+        </div>
+      </div>
+
+      <div class="experience-timeline">
+        
+        <!-- Experience 1: Founder @ SmartFit AI -->
+        <div class="experience-item scroll-anim delay-1">
+          <div class="experience-node"></div>
+          <div class="experience-card">
+            <div class="experience-card-top">
+              <div>
+                <h3 class="experience-role-title">Founder & Chief Architect</h3>
+                <div class="experience-company-row">
+                  <span class="experience-company-name">SmartFit AI</span>
+                  <span>•</span>
+                  <span>Hyderabad, India (Remote)</span>
+                </div>
+              </div>
+              <div class="experience-badge-row">
+                <span class="experience-type-pill accent">Founder • Full-Time</span>
+                <span class="experience-date">
+                  <span class="live-dot"></span>
+                  Oct 2025 — Present
+                </span>
+              </div>
+            </div>
+            <ul class="experience-bullets">
+              <li>Architecting an AI-powered fitness ecosystem scaled to 12,000+ active users, helping gyms, personal trainers, and fitness enthusiasts maximize performance through automated analytics.</li>
+              <li>Designing low-latency computer vision pipelines for real-time exercise pose estimation, rep counting, and biomechanical form guidance.</li>
+              <li>Leading end-to-end venture architecture, multi-tenant cloud infrastructure, conversational AI interfaces, and secure data models.</li>
+            </ul>
+            <div class="experience-tags">
+              <span class="experience-tag">AI & Computer Vision</span>
+              <span class="experience-tag">Next.js & TypeScript</span>
+              <span class="experience-tag">Cloud Infrastructure</span>
+              <span class="experience-tag">System Architecture</span>
+              <span class="experience-tag">Startup Leadership</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience 2: Technical Lead @ Student Forge -->
+        <div class="experience-item scroll-anim delay-2">
+          <div class="experience-node"></div>
+          <div class="experience-card">
+            <div class="experience-card-top">
+              <div>
+                <h3 class="experience-role-title">Technical Lead</h3>
+                <div class="experience-company-row">
+                  <span class="experience-company-name">Student Forge Technologies Pvt. Ltd.</span>
+                  <span>•</span>
+                  <span>Kompally, Hyderabad</span>
+                </div>
+              </div>
+              <div class="experience-badge-row">
+                <span class="experience-type-pill">Technical Leadership • Internship</span>
+                <span class="experience-date">
+                  <span class="live-dot"></span>
+                  Mar 2026 — Present
+                </span>
+              </div>
+            </div>
+            <ul class="experience-bullets">
+              <li>Spearheading core technical project architecture, engineering sprints, and code quality benchmarks across the platform ecosystem.</li>
+              <li>Engineered interactive curriculum delivery, assessment evaluation engines, state-managed learning paths, and verified portfolio benchmarks.</li>
+              <li>Collaborating directly with engineering teams to scale developer tooling, security controls, and high-responsiveness web interfaces.</li>
+            </ul>
+            <div class="experience-tags">
+              <span class="experience-tag">Technical Project Leadership</span>
+              <span class="experience-tag">Full-Stack Architecture</span>
+              <span class="experience-tag">React & Node.js</span>
+              <span class="experience-tag">Zustand & State Management</span>
+              <span class="experience-tag">Security & Auditing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience 3: Technical Lead @ Redlix -->
+        <div class="experience-item scroll-anim delay-2">
+          <div class="experience-node"></div>
+          <div class="experience-card">
+            <div class="experience-card-top">
+              <div>
+                <h3 class="experience-role-title">Technical Lead</h3>
+                <div class="experience-company-row">
+                  <span class="experience-company-name">Redlix</span>
+                  <span>•</span>
+                  <span>Kompally (Remote)</span>
+                </div>
+              </div>
+              <div class="experience-badge-row">
+                <span class="experience-type-pill">Freelance</span>
+                <span class="experience-date">May 2026 — Sep 2026</span>
+              </div>
+            </div>
+            <ul class="experience-bullets">
+              <li>Directed technical project architecture and technology leadership for commercial web deliverables and client engagements.</li>
+              <li>Delivered modular codebases, optimized database queries, implemented secure authentication workflows, and established automated deployment pipelines.</li>
+            </ul>
+            <div class="experience-tags">
+              <span class="experience-tag">Technology Leadership</span>
+              <span class="experience-tag">Modular Web Engineering</span>
+              <span class="experience-tag">Client Solutions</span>
+              <span class="experience-tag">Performance Tuning</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience 4: Community & Club Leadership @ LetsUpgrade -->
+        <div class="experience-item scroll-anim delay-3">
+          <div class="experience-node"></div>
+          <div class="experience-card">
+            <div class="experience-card-top">
+              <div>
+                <h3 class="experience-role-title">Crew Member & Student Ambassador</h3>
+                <div class="experience-company-row">
+                  <span class="experience-company-name">LetsUpgrade</span>
+                  <span>•</span>
+                  <span>Maharashtra & Hyderabad (Remote)</span>
+                </div>
+              </div>
+              <div class="experience-badge-row">
+                <span class="experience-type-pill">Part-Time • Community</span>
+                <span class="experience-date">
+                  <span class="live-dot"></span>
+                  Sep 2025 — Present
+                </span>
+              </div>
+            </div>
+            <ul class="experience-bullets">
+              <li>Active leadership in student developer communities, organizing coding hackathons, technical bootcamps, and educational workshops.</li>
+              <li>Mentoring students in algorithmic thinking, modern web stacks, and software engineering career progression through public speaking and club management.</li>
+            </ul>
+            <div class="experience-tags">
+              <span class="experience-tag">Developer Community</span>
+              <span class="experience-tag">Club Management</span>
+              <span class="experience-tag">Hackathon Mentorship</span>
+              <span class="experience-tag">Technical Evangelism</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience 5: Humanitarian Service @ Hindustan Scouts and Guides -->
+        <div class="experience-item scroll-anim delay-3">
+          <div class="experience-node"></div>
+          <div class="experience-card">
+            <div class="experience-card-top">
+              <div>
+                <h3 class="experience-role-title">Student Volunteer</h3>
+                <div class="experience-company-row">
+                  <span class="experience-company-name">Hindustan Scouts and Guides Association (India)</span>
+                  <span>•</span>
+                  <span>Social Impact</span>
+                </div>
+              </div>
+              <div class="experience-badge-row">
+                <span class="experience-type-pill">Civic & Community</span>
+                <span class="experience-date">
+                  <span class="live-dot"></span>
+                  Jan 2025 — Present
+                </span>
+              </div>
+            </div>
+            <ul class="experience-bullets">
+              <li>Upholding the motto <em>"Serve Man To Reach God"</em> through dedicated humanitarian service, disaster relief preparedness, and civic support.</li>
+              <li>Coordinating and serving at medical outreach camps, community health drives, and volunteer youth initiatives.</li>
+            </ul>
+            <div class="experience-tags">
+              <span class="experience-tag">Community Service</span>
+              <span class="experience-tag">Medical Camp Coordination</span>
+              <span class="experience-tag">Civic Leadership</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: CORE ARCHITECTURE & TECH STACK -->
     <section class="palette-section container" id="palette">
       <div class="pill-tag scroll-anim">
         <span class="tag-dot"></span>
-        SYSTEM PALETTE & TOKENS
+        CORE ARCHITECTURE & TECH STACK
       </div>
 
       <h2 class="palette-heading scroll-anim">
-        The system palette supports razor-sharp focus, security awareness, and high-performance computational clarity.
+        Four engineering disciplines powering resilient, high-throughput systems and intelligent automation.
       </h2>
 
-      <!-- Interactive Spectrum Orbital Dial with Floating Swatches directly on background -->
-      <div class="palette-stage-interactive scroll-anim delay-2">
+      <!-- 2x2 Clean Architecture & Tech Stack Grid -->
+      <div class="architecture-stage scroll-anim delay-1">
         
-        <!-- Central Spectrum Dial -->
-        <div class="palette-dial-center">
-          <svg class="dial-svg-ring" viewBox="0 0 200 200" fill="none">
-            <circle cx="100" cy="100" r="90" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="4 6"/>
-            <circle cx="100" cy="100" r="76" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-            <circle cx="100" cy="100" r="60" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            
-            <!-- Segment Arcs -->
-            <path d="M 100 10 A 90 90 0 0 1 178 55" stroke="#F4F6FB" stroke-width="6.5" stroke-linecap="round"/>
-            <circle cx="178" cy="55" r="5" fill="#FFFFFF" filter="drop-shadow(0 0 8px #FFFFFF)"/>
-
-            <path d="M 178 55 A 90 90 0 0 1 190 100" stroke="#3B82F6" stroke-width="6.5" stroke-linecap="round"/>
-            <circle cx="190" cy="100" r="5" fill="#3B82F6" filter="drop-shadow(0 0 10px #3B82F6)"/>
-
-            <path d="M 190 100 A 90 90 0 0 1 145 178" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
-            <circle cx="145" cy="178" r="4.5" fill="#1E293B"/>
-
-            <path d="M 145 178 A 90 90 0 0 1 55 178" stroke="#334155" stroke-width="6.5" stroke-linecap="round"/>
-            <circle cx="55" cy="178" r="4.5" fill="#3B82F6" filter="drop-shadow(0 0 6px #3B82F6)"/>
-
-            <path d="M 55 178 A 90 90 0 0 1 10 100" stroke="#0E131F" stroke-width="6.5" stroke-linecap="round"/>
-            <circle cx="10" cy="100" r="4.5" fill="#64748B"/>
-
-            <path d="M 10 100 A 90 90 0 0 1 100 10" stroke="#64748B" stroke-width="6.5" stroke-linecap="round"/>
-            <circle cx="100" cy="10" r="5.5" fill="#F4F6FB" filter="drop-shadow(0 0 8px #FFFFFF)"/>
-          </svg>
+        <!-- Pillar 01: Full-Stack Systems -->
+        <div class="architecture-card">
+          <div class="architecture-card-header">
+            <div class="architecture-title-wrap">
+              <span class="discipline-dot" style="background: #3B82F6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);"></span>
+              <h3 class="architecture-title">Full-Stack Systems</h3>
+            </div>
+            <span class="architecture-num">01 / DISCIPLINE</span>
+          </div>
+          <p class="architecture-desc">Production web architectures, reactive client state, and component modularity.</p>
+          <table class="architecture-spec-table">
+            <tr>
+              <td>CORE</td>
+              <td>Next.js 14, React 19, TypeScript</td>
+            </tr>
+            <tr>
+              <td>BACKEND</td>
+              <td>Node.js, Express, REST APIs, WebSockets</td>
+            </tr>
+          </table>
+          <div class="stack-tags-mini">
+            <span class="stack-tag-pill">Next.js</span>
+            <span class="stack-tag-pill">TypeScript</span>
+            <span class="stack-tag-pill">React</span>
+            <span class="stack-tag-pill">Node.js</span>
+            <span class="stack-tag-pill">Tailwind CSS</span>
+          </div>
         </div>
 
-        <!-- 4 Floating Inspection Swatch Cards (directly on background) -->
-        <div class="palette-cards-layer">
-          
-          <!-- Card 1: Signal White (Top Right) -->
-          <div class="palette-inspect-card card-pos-top-right">
-            <div class="palette-card-header">
-              <div class="swatch-title-wrap">
-                <span class="color-swatch-chip" style="background: #F4F6FB; box-shadow: 0 0 10px rgba(244, 246, 251, 0.4);"></span>
-                <span class="swatch-title">Signal White</span>
-              </div>
-              <span class="card-caret">↗</span>
+        <!-- Pillar 02: Cloud & Distributed Backend -->
+        <div class="architecture-card">
+          <div class="architecture-card-header">
+            <div class="architecture-title-wrap">
+              <span class="discipline-dot" style="background: #10B981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);"></span>
+              <h3 class="architecture-title">Cloud & Distributed</h3>
             </div>
-            <p class="swatch-desc">Primary typography and UI/UX focal contrast for razor-sharp visual clarity.</p>
-            <table class="swatch-table">
-              <tr>
-                <td>HEX</td>
-                <td>#F4F6FB</td>
-                <td>100%</td>
-              </tr>
-              <tr>
-                <td>RGB</td>
-                <td>244 246 251</td>
-                <td>100%</td>
-              </tr>
-            </table>
+            <span class="architecture-num">02 / DISCIPLINE</span>
           </div>
+          <p class="architecture-desc">Containerized microservices, distributed caching, and automated CI/CD pipelines.</p>
+          <table class="architecture-spec-table">
+            <tr>
+              <td>INFRA</td>
+              <td>Docker, Kubernetes, AWS, Vercel</td>
+            </tr>
+            <tr>
+              <td>DATA</td>
+              <td>PostgreSQL, Prisma ORM, Redis Caching</td>
+            </tr>
+          </table>
+          <div class="stack-tags-mini">
+            <span class="stack-tag-pill">Docker</span>
+            <span class="stack-tag-pill">Kubernetes</span>
+            <span class="stack-tag-pill">AWS</span>
+            <span class="stack-tag-pill">PostgreSQL</span>
+            <span class="stack-tag-pill">Redis</span>
+          </div>
+        </div>
 
-          <!-- Card 2: Obsidian Terminal (Left) -->
-          <div class="palette-inspect-card card-pos-left">
-            <div class="palette-card-header">
-              <div class="swatch-title-wrap">
-                <span class="color-swatch-chip" style="background: #0E131F; border-color: rgba(255,255,255,0.3);"></span>
-                <span class="swatch-title">Obsidian Terminal</span>
-              </div>
-              <span class="card-caret">↗</span>
+        <!-- Pillar 03: Cybersecurity & Auditing -->
+        <div class="architecture-card">
+          <div class="architecture-card-header">
+            <div class="architecture-title-wrap">
+              <span class="discipline-dot" style="background: #FF5533; box-shadow: 0 0 10px rgba(255, 85, 51, 0.6);"></span>
+              <h3 class="architecture-title">Security & Auditing</h3>
             </div>
-            <p class="swatch-desc">Backend server surfaces, IDE canvas, and structural container boundaries.</p>
-            <table class="swatch-table">
-              <tr>
-                <td>HEX</td>
-                <td>#0E131F</td>
-                <td>100%</td>
-              </tr>
-              <tr>
-                <td>RGB</td>
-                <td>14 19 31</td>
-                <td>100%</td>
-              </tr>
-            </table>
+            <span class="architecture-num">03 / DISCIPLINE</span>
           </div>
+          <p class="architecture-desc">Threat modeling, adversarial penetration testing, and hardened zero-trust access.</p>
+          <table class="architecture-spec-table">
+            <tr>
+              <td>AUDIT</td>
+              <td>Burp Suite, Nmap, Wireshark, Metasploit</td>
+            </tr>
+            <tr>
+              <td>DEFENSE</td>
+              <td>OWASP Top 10, JWT, Cryptographic Hashing</td>
+            </tr>
+          </table>
+          <div class="stack-tags-mini">
+            <span class="stack-tag-pill">Burp Suite</span>
+            <span class="stack-tag-pill">OWASP</span>
+            <span class="stack-tag-pill">Pen Testing</span>
+            <span class="stack-tag-pill">Zero-Trust</span>
+            <span class="stack-tag-pill">JWT</span>
+          </div>
+        </div>
 
-          <!-- Card 3: Cyber Void (Bottom Right) -->
-          <div class="palette-inspect-card card-pos-bottom-right">
-            <div class="palette-card-header">
-              <div class="swatch-title-wrap">
-                <span class="color-swatch-chip" style="background: #060910; border-color: rgba(255,255,255,0.25);"></span>
-                <span class="swatch-title">Cyber Void</span>
-              </div>
-              <span class="card-caret">↗</span>
+        <!-- Pillar 04: Autonomous AI & Vision -->
+        <div class="architecture-card">
+          <div class="architecture-card-header">
+            <div class="architecture-title-wrap">
+              <span class="discipline-dot" style="background: #8B5CF6; box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);"></span>
+              <h3 class="architecture-title">Autonomous AI & Vision</h3>
             </div>
-            <p class="swatch-desc">Zero-distraction root canvas reflecting depth and hardened defensive architecture.</p>
-            <table class="swatch-table">
-              <tr>
-                <td>HEX</td>
-                <td>#060910</td>
-                <td>100%</td>
-              </tr>
-              <tr>
-                <td>RGB</td>
-                <td>6 9 16</td>
-                <td>100%</td>
-              </tr>
-            </table>
+            <span class="architecture-num">04 / DISCIPLINE</span>
           </div>
-
-          <!-- Card 4: Electric Cyber (Bottom Left) -->
-          <div class="palette-inspect-card card-pos-bottom-left">
-            <div class="palette-card-header">
-              <div class="swatch-title-wrap">
-                <span class="color-swatch-chip" style="background: #3B82F6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);"></span>
-                <span class="swatch-title">Electric Cyber</span>
-              </div>
-              <span class="card-caret">↗</span>
-            </div>
-            <p class="swatch-desc">Interactive states, AI automation telemetry, and algorithmic status indicators.</p>
-            <table class="swatch-table">
-              <tr>
-                <td>HEX</td>
-                <td>#3B82F6</td>
-                <td>100%</td>
-              </tr>
-              <tr>
-                <td>RGB</td>
-                <td>59 130 246</td>
-                <td>100%</td>
-              </tr>
-            </table>
+          <p class="architecture-desc">Real-time computer vision pose estimation, gesture tracking, and multi-agent AI.</p>
+          <table class="architecture-spec-table">
+            <tr>
+              <td>VISION</td>
+              <td>OpenCV, MediaPipe, Pose Detection</td>
+            </tr>
+            <tr>
+              <td>AGENTS</td>
+              <td>Python, LLM Pipelines, WebRTC Telemetry</td>
+            </tr>
+          </table>
+          <div class="stack-tags-mini">
+            <span class="stack-tag-pill">OpenCV</span>
+            <span class="stack-tag-pill">MediaPipe</span>
+            <span class="stack-tag-pill">Python</span>
+            <span class="stack-tag-pill">AI Agents</span>
+            <span class="stack-tag-pill">WebRTC</span>
           </div>
-
         </div>
 
       </div>
@@ -1653,39 +2105,45 @@
       </div>
 
       <div class="projects-grid">
-        <!-- Project 1: Sentinel Shield -->
+        <!-- Project 1: LuckyGlamours -->
         <article class="project-card scroll-anim delay-1">
           <div class="project-thumb">
-            <img src="assets/project1.jpg" alt="Sentinel Shield Automated Pentesting Engine" loading="lazy">
+            <a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener">
+              <img src="assets/luckyglamours.jpg" alt="Lucky Glamours - Full Stack Beauty & Lifestyle Platform" loading="lazy">
+            </a>
           </div>
           <div class="project-info">
-            <span class="project-tag">Cybersecurity & Auditing</span>
-            <h3 class="project-name">Sentinel Shield</h3>
-            <p class="project-sub">Autonomous vulnerability scanner & penetration testing suite for web application defenses.</p>
+            <span class="project-tag">Full-Stack Platform</span>
+            <h3 class="project-name"><a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">LuckyGlamours <span style="font-size: 0.8em; opacity: 0.7;">↗</span></a></h3>
+            <p class="project-sub">Digital platform uniting professional beauty services, bridal & event makeup, academy training, and natural handmade products in one place.</p>
           </div>
         </article>
 
-        <!-- Project 2: Synapse Personal AI -->
+        <!-- Project 2: SOLDIER -->
         <article class="project-card scroll-anim delay-2">
           <div class="project-thumb">
-            <img src="assets/project2.jpg" alt="Synapse Autonomous AI Assistant" loading="lazy">
+            <a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener">
+              <img src="assets/soldier.jpg" alt="SOLDIER - AI Command Center powered by JARVIS" loading="lazy">
+            </a>
           </div>
           <div class="project-info">
             <span class="project-tag">AI & Automation</span>
-            <h3 class="project-name">Synapse Personal AI</h3>
-            <p class="project-sub">Context-aware autonomous assistant orchestrating complex workflows and multi-agent automations.</p>
+            <h3 class="project-name"><a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SOLDIER <span style="font-size: 0.8em; opacity: 0.7;">↗</span></a></h3>
+            <p class="project-sub">AI-powered personal command center powered by JARVIS unifying productivity, project management, finance, voice assistance, and workflow automation.</p>
           </div>
         </article>
 
-        <!-- Project 3: ApexForge BioTrack -->
+        <!-- Project 3: SmartFitAI -->
         <article class="project-card scroll-anim delay-3">
           <div class="project-thumb">
-            <img src="assets/project3.jpg" alt="ApexForge BioTrack Fitness Platform" loading="lazy">
+            <a href="https://www.smartfitai.in" target="_blank" rel="noopener">
+              <img src="assets/smartfitai.jpg" alt="SmartFitAI - AI-Powered Fitness Assistant & Startup" loading="lazy">
+            </a>
           </div>
           <div class="project-info">
-            <span class="project-tag">Fitness & Self-Improvement</span>
-            <h3 class="project-name">ApexForge BioTrack</h3>
-            <p class="project-sub">Data-driven bio-optimization platform combining progressive overload analytics with algorithmic habit tracking.</p>
+            <span class="project-tag">Startup • AI & Fitness</span>
+            <h3 class="project-name"><a href="https://www.smartfitai.in" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SmartFitAI <span style="font-size: 0.8em; opacity: 0.7;">↗</span></a></h3>
+            <p class="project-sub">AI-powered fitness assistant serving 12,000+ users with personalized exercise guidance, workout planning, nutrition support, and nearby gym discovery.</p>
           </div>
         </article>
       </div>
