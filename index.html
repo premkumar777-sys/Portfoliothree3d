@@ -1531,7 +1531,15 @@
     .cert-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
     .cert-list a { color: #FFFFFF; }
     .cert-list time { white-space: nowrap; }
+    .hack-card { margin-top: 24px; }
+    .hack-list { list-style: none; margin: 12px 0 0; padding: 0; }
+    .hack-list li { display: grid; grid-template-columns: 1fr 130px 48px; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+    .hack-name { color: #FFFFFF; font-weight: 600; }
+    .hack-name small { display: block; font-size: 0.9rem; font-weight: 400; color: rgba(255, 255, 255, 0.7); }
+    .hack-role.is-win { color: var(--accent); font-weight: 700; }
+    .hack-list time { text-align: right; }
     @media (max-width: 992px) { .proof-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .hack-list li { grid-template-columns: 1fr 88px 40px; gap: 10px; font-size: 0.95rem; } }
   </style>
 </head>
 <body>
@@ -2246,6 +2254,20 @@
             </ul>
           </div>
         </div>
+      </div>
+      <div class="experience-card proof-card hack-card scroll-anim delay-2">
+        <h3>Hackathons</h3>
+        <ul class="hack-list">
+            <li><span class="hack-name">Hackforge<small>CMR Institute of Technology, 48 hours</small></span><span class="hack-role is-win">Winner</span><time>2026</time></li>
+            <li><span class="hack-name">DEVERTATHON<small>MRCET, Hyderabad</small></span><span class="hack-role">Jury member</span><time>2026</time></li>
+            <li><span class="hack-name">Glitch<small>CMR Institute of Technology, 24 hours</small></span><span class="hack-role">Participant</span><time>2026</time></li>
+            <li><span class="hack-name">NHETIS<small>GRIET, Hyderabad</small></span><span class="hack-role">Participant</span><time>2025</time></li>
+            <li><span class="hack-name">AVINYA<small>Anurag University, 24 hours</small></span><span class="hack-role">Participant</span><time>2025</time></li>
+            <li><span class="hack-name">TechSprint<small>Google Developer Groups, CMRIT, 24 hours</small></span><span class="hack-role">Participant</span><time>2025</time></li>
+            <li><span class="hack-name">Codeathon Illuminate<small>CMR Institute of Technology</small></span><span class="hack-role">Participant</span><time>2025</time></li>
+            <li><span class="hack-name">Smart India Hackathon<small>Ministry of Education</small></span><span class="hack-role">Team lead</span><time>2024</time></li>
+            <li><span class="hack-name">CBIT Hackathon<small>CBIT, Hyderabad</small></span><span class="hack-role">Participant</span><time>2024</time></li>
+        </ul>
       </div>
     </section>
 
