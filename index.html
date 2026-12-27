@@ -1500,7 +1500,8 @@
     .experience-section.container,
     .palette-section.container,
     .projects-section.container,
-    .scale-section.container {
+    .scale-section.container,
+    .proof-section.container {
       padding-left: clamp(16px, 2.5vw, 40px);
       padding-right: clamp(16px, 2.5vw, 40px);
     }
@@ -1520,6 +1521,17 @@
         background: rgba(8, 6, 10, 0.5);
       }
     }
+    .proof-section { padding-top: 40px; padding-bottom: 120px; }
+    .proof-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; margin-top: 48px; }
+    .proof-photo { width: 100%; aspect-ratio: 1024 / 470; object-fit: cover; object-position: top; border-radius: 12px; display: block; margin-bottom: 24px; }
+    .proof-card h3 { font-size: 1.4rem; font-weight: 700; color: #FFFFFF; margin-bottom: 8px; }
+    .proof-card p, .proof-card li { color: rgba(255, 255, 255, 0.78); line-height: 1.6; }
+    .proof-side { display: grid; gap: 24px; align-content: start; }
+    .cert-list { list-style: none; margin: 12px 0 0; padding: 0; }
+    .cert-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+    .cert-list a { color: #FFFFFF; }
+    .cert-list time { white-space: nowrap; }
+    @media (max-width: 992px) { .proof-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -2009,6 +2021,7 @@
             </div>
             <ul class="experience-bullets">
               <li>Help elderly visitors and patients at community medical camps.</li>
+              <li>Taught people how to spot and avoid OTP scams.</li>
             </ul>
             <div class="experience-tags">
               <span class="experience-tag">Community Service</span>
@@ -2161,7 +2174,7 @@
           <h2 class="section-title-compact">Projects people can use</h2>
         </div>
         <a href="projects.html" class="btn-pill">
-          View All Projects (6)
+          View All Projects (8)
           <span class="btn-pill-icon">→</span>
         </a>
       </div>
@@ -2204,6 +2217,35 @@
           </div>
         </article>
 
+      </div>
+    </section>
+
+    <!-- SECTION: EDUCATION, AWARD AND CERTIFICATES -->
+    <section class="proof-section container" id="proof">
+      <div class="scroll-anim">
+        <span class="about-tag">Education and awards</span>
+        <h2 class="experience-heading">What I have studied and won</h2>
+      </div>
+      <div class="proof-grid">
+        <div class="experience-card proof-card scroll-anim delay-1">
+          <img class="proof-photo" src="assets/hackforge.jpg" alt="Prem Kumar and teammates on stage with certificates at Hackforge 2026" loading="lazy">
+          <h3>Winner, Hackforge 2026</h3>
+          <p>A national 48-hour hackathon at CMR Institute of Technology, 5 to 7 March 2026. My team built a system that makes urban waste collection predictive instead of reactive.</p>
+        </div>
+        <div class="proof-side">
+          <div class="experience-card proof-card scroll-anim delay-2">
+            <h3>B.Tech, CSE (AI &amp; ML)</h3>
+            <p>CMR Institute of Technology, Hyderabad<br>2024 to 2028, CGPA 8.43</p>
+          </div>
+          <div class="experience-card proof-card scroll-anim delay-3">
+            <h3>Certificates</h3>
+            <ul class="cert-list">
+              <li><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=F1F0365D48A6197F742D9AF4217005635BB1BB1A6091B595041219626BC27426" target="_blank" rel="noopener">Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</a><time>Oct 2025</time></li>
+              <li><a href="https://learn.microsoft.com/en-us/users/premkumareslavath-9111/achievements/cy46nlb9" target="_blank" rel="noopener">Microsoft: Introduction to Git and GitHub</a><time>Feb 2026</time></li>
+              <li><a href="https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_68f0caa68e6452188895d3ea_1760617222964_completion_certificate.pdf" target="_blank" rel="noopener">Deloitte technology job simulation</a><time>Oct 2025</time></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
