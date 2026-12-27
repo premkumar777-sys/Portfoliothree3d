@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PremKumar — Full-Stack Engineer, Ethical Hacker & AI Architect</title>
+  <title>Prem Kumar Eslavath | Full-Stack Engineer</title>
+  <meta name="description" content="Full-stack engineer who builds and secures web and mobile apps with React, TypeScript and Supabase. Open to software engineering internships and full-time roles.">
+  <meta property="og:title" content="Prem Kumar Eslavath | Full-Stack Engineer">
+  <meta property="og:description" content="I build and secure web and mobile apps that real people use.">
   
   <!-- Modern Clean Typography matching reference -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1336,6 +1339,14 @@
       box-shadow: 0 1px 0 var(--accent);
     }
 
+    .form-note {
+      margin-top: 24px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.7);
+      overflow-wrap: anywhere;
+    }
+    .form-note a { color: #FFFFFF; }
     .form-submit-row {
       display: flex;
       align-items: center;
@@ -1482,6 +1493,33 @@
         gap: 24px;
       }
     }
+
+    /* Keep the side spacing that the section padding rules reset */
+    .about-section.container,
+    .workflow-section.container,
+    .experience-section.container,
+    .palette-section.container,
+    .projects-section.container,
+    .scale-section.container {
+      padding-left: clamp(16px, 2.5vw, 40px);
+      padding-right: clamp(16px, 2.5vw, 40px);
+    }
+    .pill-tag { width: fit-content; }
+    img[src$="hsga.jpg"] { object-fit: contain !important; background: #0f2537; }
+    section[id] { scroll-margin-top: 40px; }
+    @media (max-width: 768px) {
+      .step-track-row {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        justify-content: flex-start !important;
+      }
+      #canvas-container::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(8, 6, 10, 0.5);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1506,13 +1544,13 @@
   <header class="navbar">
     <a href="#hero" class="nav-brand">
       <span></span>
-      PremKumar
+      Prem Kumar
     </a>
     <ul class="nav-links">
       <li><a href="#hero">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#workflow">Workflow</a></li>
-      <li><a href="#experience">Track Record</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#palette">Stack</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -1540,8 +1578,8 @@
         </div>
 
         <div class="hero-right-callout scroll-anim delay-2 in-view">
-          <h2 class="quote-lead">Architecting secure systems, intelligent AI, and scalable ventures.</h2>
-          <p class="quote-sub">Full-Stack Development • Cybersecurity & Ethical Hacking • AI Assistants & Automation • Startup Builder • UI/UX Design • DSA Algorithmic Rigor.</p>
+          <h2 class="quote-lead">Full-stack engineer. I build and secure web and mobile apps.</h2>
+          <p class="quote-sub">3,800+ registered users on SmartFit AI. Ran tech for a live hackathon with 1,500+ participants. Winner of a national 48-hour hackathon.</p>
         </div>
       </div>
 
@@ -1549,19 +1587,19 @@
       <div class="hero-pillars-grid">
         <div class="pillar-item scroll-anim delay-1 in-view">
           <span class="pillar-number">#01</span>
-          <span class="pillar-title">Full-Stack Systems</span>
+          <span class="pillar-title">Web Apps</span>
         </div>
         <div class="pillar-item scroll-anim delay-2 in-view">
           <span class="pillar-number">#02</span>
-          <span class="pillar-title">Cybersecurity & Hacking</span>
+          <span class="pillar-title">Application Security</span>
         </div>
         <div class="pillar-item scroll-anim delay-3 in-view">
           <span class="pillar-number">#03</span>
-          <span class="pillar-title">AI Automation & Agents</span>
+          <span class="pillar-title">Computer Vision</span>
         </div>
         <div class="pillar-item scroll-anim delay-4 in-view">
           <span class="pillar-number">#04</span>
-          <span class="pillar-title">Startups & UI/UX Design</span>
+          <span class="pillar-title">Mobile Apps</span>
         </div>
       </div>
     </section>
@@ -1570,7 +1608,7 @@
     <section class="brands-section">
       <div class="container brands-inner">
         <div class="brands-label scroll-anim">
-          Core Competencies & Technical Pillars
+          Main tools
         </div>
         <div class="brands-logos">
           
@@ -1582,7 +1620,7 @@
                 <circle cx="12" cy="12" r="3" fill="currentColor"/>
               </svg>
             </span>
-            Full-Stack Dev
+            React
           </div>
 
           <!-- Cybersecurity -->
@@ -1592,7 +1630,7 @@
                 <path d="M6 3h12l-6 8 6 8H6l6-8-6-8z"/>
               </svg>
             </span>
-            Ethical Hacking
+            TypeScript
           </div>
 
           <!-- AI Automation -->
@@ -1603,7 +1641,7 @@
                 <path d="M12 3a9 9 0 0 1 0 18v-18z" fill="currentColor"/>
               </svg>
             </span>
-            Personal AI & Agents
+            Supabase
           </div>
 
           <!-- DSA & Startups -->
@@ -1614,7 +1652,7 @@
                 <circle cx="8" cy="8" r="3"/>
               </svg>
             </span>
-            DSA & Startups
+            React Native
           </div>
 
         </div>
@@ -1625,16 +1663,16 @@
     <section class="about-section container" id="about">
       <div class="about-grid">
         <div class="about-left scroll-anim">
-          <span class="about-tag">About PremKumar</span>
-          <h2 class="about-heading">Forging High-Performance Systems with Relentless Discipline</h2>
+          <span class="about-tag">About Prem Kumar</span>
+          <h2 class="about-heading">I build apps, secure them and keep them running</h2>
         </div>
 
         <div class="about-right-card scroll-anim delay-2">
           <p class="about-desc">
-            Full-stack engineer and AI architect specializing in scalable distributed systems and offensive security. Grounded in algorithmic precision and modern UI/UX craftsmanship to ship resilient, production-ready software.
+            I'm a B.Tech CSE (AI & ML) student at CMR Institute of Technology, Hyderabad, graduating in 2028. When SmartFit AI hit 156 GB of traffic on a 100 GB plan, I spent five hours migrating it to keep it running. I'm open to software engineering internships and full-time roles, in Hyderabad or remote.
           </p>
           <div class="about-action-row">
-            <span class="action-subtext">Scalable Systems<br>& AI Ventures</span>
+            <span class="action-subtext">Hiring or<br>need a developer?</span>
             <a href="#contact" class="btn-pill">
               Let's connect
               <span class="btn-pill-icon">→</span>
@@ -1648,15 +1686,15 @@
     <section class="workflow-section container" id="workflow">
       <div class="pill-tag scroll-anim">
         <span class="tag-dot"></span>
-        ENGINEERING SPRINT
+        HOW I WORK
       </div>
 
       <div class="workflow-header-grid">
         <h2 class="workflow-heading scroll-anim">
-          Disciplined <em>two-week</em> sprints from architecture to deployment.
+          From first meeting to <em>live app</em>.
         </h2>
         <p class="workflow-subtext scroll-anim delay-1">
-          A rapid, security-first delivery model — from system design and threat modeling to high-throughput implementation and production launch.
+          I talk to the people who will use it, plan who can see what, then build, test and launch.
         </p>
       </div>
 
@@ -1681,8 +1719,8 @@
                   <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 </svg>
               </span>
-              <span>System architecture & scope</span>
-              <span class="step-badge">1 day</span>
+              <span>Understand the need</span>
+              <span class="step-badge">Step 1</span>
             </div>
           </div>
 
@@ -1694,8 +1732,8 @@
                   <polygon points="12 2 19 21 12 17 5 21 12 2"/>
                 </svg>
               </span>
-              <span>Threat modeling & security vectors</span>
-              <span class="step-badge">1 day</span>
+              <span>Plan roles and access</span>
+              <span class="step-badge">Step 2</span>
             </div>
           </div>
 
@@ -1709,8 +1747,8 @@
                   <line x1="9" y1="21" x2="9" y2="9"/>
                 </svg>
               </span>
-              <span>DSA-optimized backend core</span>
-              <span class="step-badge">2 days</span>
+              <span>Build the database</span>
+              <span class="step-badge">Step 3</span>
             </div>
           </div>
 
@@ -1723,8 +1761,8 @@
                   <circle cx="12" cy="12" r="3"/>
                 </svg>
               </span>
-              <span>AI agent & automation pipelines</span>
-              <span class="step-badge">2 days</span>
+              <span>Build the web and mobile app</span>
+              <span class="step-badge">Step 4</span>
             </div>
           </div>
 
@@ -1736,8 +1774,8 @@
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                 </svg>
               </span>
-              <span>Ethical pentesting & hardening</span>
-              <span class="step-badge">2 days</span>
+              <span>Test security and speed</span>
+              <span class="step-badge">Step 5</span>
             </div>
           </div>
 
@@ -1751,15 +1789,15 @@
                   <polyline points="2 12 12 17 22 12"/>
                 </svg>
               </span>
-              <span>UI/UX interface & production deploy</span>
-              <span class="step-badge">3 days</span>
+              <span>Launch and monitor</span>
+              <span class="step-badge">Step 6</span>
             </div>
           </div>
         </div>
 
         <div class="workflow-footer-note">
           <span class="note-dot"></span>
-          <span>A focused engineering sprint delivering production-grade systems from concept to launch with speed and precision.</span>
+          <span>This is how I am building the HSGA Telangana platform with its state leadership.</span>
         </div>
       </div>
     </section>
@@ -1770,58 +1808,91 @@
         <div class="scroll-anim">
           <div class="pill-tag">
             <span class="tag-dot"></span>
-            ENGINEERING TRACK RECORD
+            EXPERIENCE
           </div>
           <h2 class="experience-heading">
-            Venture Architecture, Technical Leadership & Applied Systems
+            Where I have built and shipped
           </h2>
         </div>
         <div class="scroll-anim delay-1">
           <p class="experience-subtext">
-            From founding autonomous AI platforms to driving full-stack engineering sprints, modular microservices delivery, and technical community leadership.
+            Client work, my own product, and technical lead roles on live platforms.
           </p>
         </div>
       </div>
 
       <div class="experience-timeline">
         
-        <!-- Experience 1: Founder @ SmartFit AI -->
         <div class="experience-item scroll-anim delay-1">
           <div class="experience-node"></div>
           <div class="experience-card">
             <div class="experience-card-top">
               <div>
-                <h3 class="experience-role-title">Founder & Chief Architect</h3>
+                <h3 class="experience-role-title">Full-Stack Engineer (Client Project)</h3>
                 <div class="experience-company-row">
-                  <span class="experience-company-name">SmartFit AI</span>
+                  <span class="experience-company-name">HSGA Telangana</span>
                   <span>•</span>
-                  <span>Hyderabad, India (Remote)</span>
+                  <span>Hyderabad (Hybrid)</span>
                 </div>
               </div>
               <div class="experience-badge-row">
-                <span class="experience-type-pill accent">Founder • Full-Time</span>
+                <span class="experience-type-pill accent">Freelance</span>
                 <span class="experience-date">
                   <span class="live-dot"></span>
-                  Oct 2025 — Present
+                  Nov 2026 to present
                 </span>
               </div>
             </div>
             <ul class="experience-bullets">
-              <li>Architecting an AI-powered fitness ecosystem scaled to 12,000+ active users, helping gyms, personal trainers, and fitness enthusiasts maximize performance through automated analytics.</li>
-              <li>Designing low-latency computer vision pipelines for real-time exercise pose estimation, rep counting, and biomechanical form guidance.</li>
-              <li>Leading end-to-end venture architecture, multi-tenant cloud infrastructure, conversational AI interfaces, and secure data models.</li>
+              <li>Building the management platform for the Telangana State Branch of the Hindustan Scouts and Guides Association, end to end.</li>
+              <li>Web portal and Android app for schools, leaders, training, camps and finance.</li>
+              <li>Role-based access and Row Level Security across 46 database tables.</li>
+              <li>Cut dashboard load time by 82% in load testing, from 1.7s to 0.3s.</li>
             </ul>
             <div class="experience-tags">
-              <span class="experience-tag">AI & Computer Vision</span>
-              <span class="experience-tag">Next.js & TypeScript</span>
-              <span class="experience-tag">Cloud Infrastructure</span>
-              <span class="experience-tag">System Architecture</span>
-              <span class="experience-tag">Startup Leadership</span>
+              <span class="experience-tag">React</span>
+              <span class="experience-tag">React Native</span>
+              <span class="experience-tag">TypeScript</span>
+              <span class="experience-tag">Supabase</span>
+              <span class="experience-tag">PostgreSQL</span>
             </div>
           </div>
         </div>
 
-        <!-- Experience 2: Technical Lead @ Student Forge -->
+        <div class="experience-item scroll-anim delay-2">
+          <div class="experience-node"></div>
+          <div class="experience-card">
+            <div class="experience-card-top">
+              <div>
+                <h3 class="experience-role-title">Full-Stack Engineer (Founder)</h3>
+                <div class="experience-company-row">
+                  <span class="experience-company-name">SmartFit AI</span>
+                  <span>•</span>
+                  <span>Hyderabad (Remote)</span>
+                </div>
+              </div>
+              <div class="experience-badge-row">
+                <span class="experience-type-pill">Self-employed</span>
+                <span class="experience-date">
+                  <span class="live-dot"></span>
+                  Oct 2025 to present
+                </span>
+              </div>
+            </div>
+            <ul class="experience-bullets">
+              <li>Built and launched an AI fitness app with 3,800+ registered users.</li>
+              <li>Shipped 700+ deployments and 1,000+ commits.</li>
+              <li>Handled development, deployment and payment integration.</li>
+              <li>Migrated the platform in five hours after traffic hit 156 GB on a 100 GB plan.</li>
+            </ul>
+            <div class="experience-tags">
+              <span class="experience-tag">React</span>
+              <span class="experience-tag">TypeScript</span>
+              <span class="experience-tag">Supabase</span>
+            </div>
+          </div>
+        </div>
+
         <div class="experience-item scroll-anim delay-2">
           <div class="experience-node"></div>
           <div class="experience-card">
@@ -1829,36 +1900,31 @@
               <div>
                 <h3 class="experience-role-title">Technical Lead</h3>
                 <div class="experience-company-row">
-                  <span class="experience-company-name">Student Forge Technologies Pvt. Ltd.</span>
+                  <span class="experience-company-name">Student Forge</span>
                   <span>•</span>
-                  <span>Kompally, Hyderabad</span>
+                  <span>Hyderabad (Hybrid)</span>
                 </div>
               </div>
               <div class="experience-badge-row">
-                <span class="experience-type-pill">Technical Leadership • Internship</span>
+                <span class="experience-type-pill">Internship</span>
                 <span class="experience-date">
                   <span class="live-dot"></span>
-                  Mar 2026 — Present
+                  Mar 2026 to present
                 </span>
               </div>
             </div>
             <ul class="experience-bullets">
-              <li>Spearheading core technical project architecture, engineering sprints, and code quality benchmarks across the platform ecosystem.</li>
-              <li>Engineered interactive curriculum delivery, assessment evaluation engines, state-managed learning paths, and verified portfolio benchmarks.</li>
-              <li>Collaborating directly with engineering teams to scale developer tooling, security controls, and high-responsiveness web interfaces.</li>
+              <li>Helped build and launch the Student Forge platform with the engineering team.</li>
+              <li>Monitored servers, DNS, database requests and traffic during the live launch.</li>
             </ul>
             <div class="experience-tags">
-              <span class="experience-tag">Technical Project Leadership</span>
-              <span class="experience-tag">Full-Stack Architecture</span>
-              <span class="experience-tag">React & Node.js</span>
-              <span class="experience-tag">Zustand & State Management</span>
-              <span class="experience-tag">Security & Auditing</span>
+              <span class="experience-tag">Full-Stack Development</span>
+              <span class="experience-tag">Back-End</span>
             </div>
           </div>
         </div>
 
-        <!-- Experience 3: Technical Lead @ Redlix -->
-        <div class="experience-item scroll-anim delay-2">
+        <div class="experience-item scroll-anim delay-3">
           <div class="experience-node"></div>
           <div class="experience-card">
             <div class="experience-card-top">
@@ -1867,62 +1933,60 @@
                 <div class="experience-company-row">
                   <span class="experience-company-name">Redlix</span>
                   <span>•</span>
-                  <span>Kompally (Remote)</span>
+                  <span>Remote</span>
                 </div>
               </div>
               <div class="experience-badge-row">
                 <span class="experience-type-pill">Freelance</span>
-                <span class="experience-date">May 2026 — Sep 2026</span>
+                <span class="experience-date">
+                  
+                  May 2026 to Sep 2026
+                </span>
               </div>
             </div>
             <ul class="experience-bullets">
-              <li>Directed technical project architecture and technology leadership for commercial web deliverables and client engagements.</li>
-              <li>Delivered modular codebases, optimized database queries, implemented secure authentication workflows, and established automated deployment pipelines.</li>
+              <li>Ran the tech for a live hackathon with 1,500+ participants and 230+ teams.</li>
+              <li>Handled server stability, load and database isolation.</li>
+              <li>Evaluated 54+ teams in the final round.</li>
             </ul>
             <div class="experience-tags">
-              <span class="experience-tag">Technology Leadership</span>
-              <span class="experience-tag">Modular Web Engineering</span>
-              <span class="experience-tag">Client Solutions</span>
-              <span class="experience-tag">Performance Tuning</span>
+              <span class="experience-tag">Back-End</span>
+              <span class="experience-tag">Databases</span>
             </div>
           </div>
         </div>
 
-        <!-- Experience 4: Community & Club Leadership @ LetsUpgrade -->
         <div class="experience-item scroll-anim delay-3">
           <div class="experience-node"></div>
           <div class="experience-card">
             <div class="experience-card-top">
               <div>
-                <h3 class="experience-role-title">Crew Member & Student Ambassador</h3>
+                <h3 class="experience-role-title">Web Developer Intern</h3>
                 <div class="experience-company-row">
-                  <span class="experience-company-name">LetsUpgrade</span>
+                  <span class="experience-company-name">Cognifyz Technologies</span>
                   <span>•</span>
-                  <span>Maharashtra & Hyderabad (Remote)</span>
+                  <span>Remote</span>
                 </div>
               </div>
               <div class="experience-badge-row">
-                <span class="experience-type-pill">Part-Time • Community</span>
+                <span class="experience-type-pill">Internship</span>
                 <span class="experience-date">
-                  <span class="live-dot"></span>
-                  Sep 2025 — Present
+                  
+                  Aug 2025 to Oct 2025
                 </span>
               </div>
             </div>
             <ul class="experience-bullets">
-              <li>Active leadership in student developer communities, organizing coding hackathons, technical bootcamps, and educational workshops.</li>
-              <li>Mentoring students in algorithmic thinking, modern web stacks, and software engineering career progression through public speaking and club management.</li>
+              <li>Built an Amazon-style e-commerce front end with HTML, CSS and JavaScript.</li>
             </ul>
             <div class="experience-tags">
-              <span class="experience-tag">Developer Community</span>
-              <span class="experience-tag">Club Management</span>
-              <span class="experience-tag">Hackathon Mentorship</span>
-              <span class="experience-tag">Technical Evangelism</span>
+              <span class="experience-tag">HTML</span>
+              <span class="experience-tag">CSS</span>
+              <span class="experience-tag">JavaScript</span>
             </div>
           </div>
         </div>
 
-        <!-- Experience 5: Humanitarian Service @ Hindustan Scouts and Guides -->
         <div class="experience-item scroll-anim delay-3">
           <div class="experience-node"></div>
           <div class="experience-card">
@@ -1932,25 +1996,22 @@
                 <div class="experience-company-row">
                   <span class="experience-company-name">Hindustan Scouts and Guides Association (India)</span>
                   <span>•</span>
-                  <span>Social Impact</span>
+                  <span>Volunteering</span>
                 </div>
               </div>
               <div class="experience-badge-row">
-                <span class="experience-type-pill">Civic & Community</span>
+                <span class="experience-type-pill">Community</span>
                 <span class="experience-date">
                   <span class="live-dot"></span>
-                  Jan 2025 — Present
+                  Jan 2025 to present
                 </span>
               </div>
             </div>
             <ul class="experience-bullets">
-              <li>Upholding the motto <em>"Serve Man To Reach God"</em> through dedicated humanitarian service, disaster relief preparedness, and civic support.</li>
-              <li>Coordinating and serving at medical outreach camps, community health drives, and volunteer youth initiatives.</li>
+              <li>Help elderly visitors and patients at community medical camps.</li>
             </ul>
             <div class="experience-tags">
               <span class="experience-tag">Community Service</span>
-              <span class="experience-tag">Medical Camp Coordination</span>
-              <span class="experience-tag">Civic Leadership</span>
             </div>
           </div>
         </div>
@@ -1962,129 +2023,116 @@
     <section class="palette-section container" id="palette">
       <div class="pill-tag scroll-anim">
         <span class="tag-dot"></span>
-        CORE ARCHITECTURE & TECH STACK
+        TECH STACK
       </div>
 
       <h2 class="palette-heading scroll-anim">
-        Four engineering disciplines powering resilient, high-throughput systems and intelligent automation.
+        What I use, and what I use it for.
       </h2>
 
       <!-- 2x2 Clean Architecture & Tech Stack Grid -->
       <div class="architecture-stage scroll-anim delay-1">
         
-        <!-- Pillar 01: Full-Stack Systems -->
         <div class="architecture-card">
           <div class="architecture-card-header">
             <div class="architecture-title-wrap">
               <span class="discipline-dot" style="background: #3B82F6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);"></span>
-              <h3 class="architecture-title">Full-Stack Systems</h3>
+              <h3 class="architecture-title">Web and mobile</h3>
             </div>
-            <span class="architecture-num">01 / DISCIPLINE</span>
           </div>
-          <p class="architecture-desc">Production web architectures, reactive client state, and component modularity.</p>
+          <p class="architecture-desc">Websites, admin portals and Android apps.</p>
           <table class="architecture-spec-table">
             <tr>
-              <td>CORE</td>
-              <td>Next.js 14, React 19, TypeScript</td>
+              <td>WEB</td>
+              <td>React, Next.js, TypeScript</td>
             </tr>
             <tr>
-              <td>BACKEND</td>
-              <td>Node.js, Express, REST APIs, WebSockets</td>
+              <td>MOBILE</td>
+              <td>React Native, Expo</td>
             </tr>
           </table>
           <div class="stack-tags-mini">
+            <span class="stack-tag-pill">React</span>
             <span class="stack-tag-pill">Next.js</span>
             <span class="stack-tag-pill">TypeScript</span>
-            <span class="stack-tag-pill">React</span>
-            <span class="stack-tag-pill">Node.js</span>
-            <span class="stack-tag-pill">Tailwind CSS</span>
+            <span class="stack-tag-pill">React Native</span>
+            <span class="stack-tag-pill">JavaScript</span>
           </div>
         </div>
 
-        <!-- Pillar 02: Cloud & Distributed Backend -->
         <div class="architecture-card">
           <div class="architecture-card-header">
             <div class="architecture-title-wrap">
               <span class="discipline-dot" style="background: #10B981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);"></span>
-              <h3 class="architecture-title">Cloud & Distributed</h3>
+              <h3 class="architecture-title">Data and hosting</h3>
             </div>
-            <span class="architecture-num">02 / DISCIPLINE</span>
           </div>
-          <p class="architecture-desc">Containerized microservices, distributed caching, and automated CI/CD pipelines.</p>
+          <p class="architecture-desc">Databases, sign-in, storage and live deployments.</p>
           <table class="architecture-spec-table">
             <tr>
-              <td>INFRA</td>
-              <td>Docker, Kubernetes, AWS, Vercel</td>
+              <td>DATA</td>
+              <td>Supabase, PostgreSQL</td>
             </tr>
             <tr>
-              <td>DATA</td>
-              <td>PostgreSQL, Prisma ORM, Redis Caching</td>
+              <td>HOSTING</td>
+              <td>Vercel, GitHub</td>
             </tr>
           </table>
           <div class="stack-tags-mini">
-            <span class="stack-tag-pill">Docker</span>
-            <span class="stack-tag-pill">Kubernetes</span>
-            <span class="stack-tag-pill">AWS</span>
+            <span class="stack-tag-pill">Supabase</span>
             <span class="stack-tag-pill">PostgreSQL</span>
-            <span class="stack-tag-pill">Redis</span>
+            <span class="stack-tag-pill">Vercel</span>
+            <span class="stack-tag-pill">Git</span>
           </div>
         </div>
 
-        <!-- Pillar 03: Cybersecurity & Auditing -->
         <div class="architecture-card">
           <div class="architecture-card-header">
             <div class="architecture-title-wrap">
               <span class="discipline-dot" style="background: #FF5533; box-shadow: 0 0 10px rgba(255, 85, 51, 0.6);"></span>
-              <h3 class="architecture-title">Security & Auditing</h3>
+              <h3 class="architecture-title">Application security</h3>
             </div>
-            <span class="architecture-num">03 / DISCIPLINE</span>
           </div>
-          <p class="architecture-desc">Threat modeling, adversarial penetration testing, and hardened zero-trust access.</p>
+          <p class="architecture-desc">Making sure people see only what they are allowed to.</p>
           <table class="architecture-spec-table">
             <tr>
-              <td>AUDIT</td>
-              <td>Burp Suite, Nmap, Wireshark, Metasploit</td>
+              <td>ACCESS</td>
+              <td>Role-based access, Row Level Security</td>
             </tr>
             <tr>
-              <td>DEFENSE</td>
-              <td>OWASP Top 10, JWT, Cryptographic Hashing</td>
+              <td>TRACKING</td>
+              <td>Audit logs, database isolation</td>
             </tr>
           </table>
           <div class="stack-tags-mini">
-            <span class="stack-tag-pill">Burp Suite</span>
-            <span class="stack-tag-pill">OWASP</span>
-            <span class="stack-tag-pill">Pen Testing</span>
-            <span class="stack-tag-pill">Zero-Trust</span>
-            <span class="stack-tag-pill">JWT</span>
+            <span class="stack-tag-pill">RBAC</span>
+            <span class="stack-tag-pill">Row Level Security</span>
+            <span class="stack-tag-pill">Audit Logs</span>
           </div>
         </div>
 
-        <!-- Pillar 04: Autonomous AI & Vision -->
         <div class="architecture-card">
           <div class="architecture-card-header">
             <div class="architecture-title-wrap">
               <span class="discipline-dot" style="background: #8B5CF6; box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);"></span>
-              <h3 class="architecture-title">Autonomous AI & Vision</h3>
+              <h3 class="architecture-title">Computer vision</h3>
             </div>
-            <span class="architecture-num">04 / DISCIPLINE</span>
           </div>
-          <p class="architecture-desc">Real-time computer vision pose estimation, gesture tracking, and multi-agent AI.</p>
+          <p class="architecture-desc">Real-time hand, face and body tracking from a webcam.</p>
           <table class="architecture-spec-table">
             <tr>
               <td>VISION</td>
-              <td>OpenCV, MediaPipe, Pose Detection</td>
+              <td>OpenCV, MediaPipe</td>
             </tr>
             <tr>
-              <td>AGENTS</td>
-              <td>Python, LLM Pipelines, WebRTC Telemetry</td>
+              <td>LANGUAGE</td>
+              <td>Python, NumPy</td>
             </tr>
           </table>
           <div class="stack-tags-mini">
             <span class="stack-tag-pill">OpenCV</span>
             <span class="stack-tag-pill">MediaPipe</span>
             <span class="stack-tag-pill">Python</span>
-            <span class="stack-tag-pill">AI Agents</span>
-            <span class="stack-tag-pill">WebRTC</span>
           </div>
         </div>
 
@@ -2095,8 +2143,8 @@
     <section class="projects-section container" id="projects">
       <div class="section-header-compact scroll-anim">
         <div>
-          <span class="about-tag">Selected Ventures</span>
-          <h2 class="section-title-compact">Built for Scale & Security</h2>
+          <span class="about-tag">Selected Work</span>
+          <h2 class="section-title-compact">Projects people can use</h2>
         </div>
         <a href="projects.html" class="btn-pill">
           View All Projects (6)
@@ -2105,47 +2153,43 @@
       </div>
 
       <div class="projects-grid">
-        <!-- Project 1: LuckyGlamours -->
         <article class="project-card scroll-anim delay-1">
           <div class="project-thumb">
-            <a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener">
-              <img src="assets/luckyglamours.jpg" alt="Lucky Glamours - Full Stack Beauty & Lifestyle Platform" loading="lazy">
-            </a>
+            <img src="assets/hsga.jpg" alt="Design preview of the HSGA Telangana web portal and Android check-in screen, with sample data" loading="lazy">
           </div>
           <div class="project-info">
-            <span class="project-tag">Full-Stack Platform</span>
-            <h3 class="project-name"><a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">LuckyGlamours <span style="font-size: 0.8em; opacity: 0.7;">↗</span></a></h3>
-            <p class="project-sub">Digital platform uniting professional beauty services, bridal & event makeup, academy training, and natural handmade products in one place.</p>
+            <span class="project-tag">Client Project</span>
+            <h3 class="project-name">HSGA Telangana</h3>
+            <p class="project-sub">Web portal and Android app for a state scouting association. In progress. Image is a design preview with sample data.</p>
           </div>
         </article>
 
-        <!-- Project 2: SOLDIER -->
         <article class="project-card scroll-anim delay-2">
           <div class="project-thumb">
-            <a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener">
-              <img src="assets/soldier.jpg" alt="SOLDIER - AI Command Center powered by JARVIS" loading="lazy">
+            <a href="https://www.smartfitai.in" target="_blank" rel="noopener">
+              <img src="assets/smartfitai.jpg" alt="SmartFit AI logo" loading="lazy">
             </a>
           </div>
           <div class="project-info">
-            <span class="project-tag">AI & Automation</span>
-            <h3 class="project-name"><a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SOLDIER <span style="font-size: 0.8em; opacity: 0.7;">↗</span></a></h3>
-            <p class="project-sub">AI-powered personal command center powered by JARVIS unifying productivity, project management, finance, voice assistance, and workflow automation.</p>
+            <span class="project-tag">AI Fitness App</span>
+            <h3 class="project-name"><a href="https://www.smartfitai.in" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SmartFit AI <span style="font-size: 0.8em; opacity: 0.7;">↗</span></a></h3>
+            <p class="project-sub">AI fitness app with 3,800+ registered users. Built, deployed and kept running as traffic grew.</p>
           </div>
         </article>
 
-        <!-- Project 3: SmartFitAI -->
         <article class="project-card scroll-anim delay-3">
           <div class="project-thumb">
-            <a href="https://www.smartfitai.in" target="_blank" rel="noopener">
-              <img src="assets/smartfitai.jpg" alt="SmartFitAI - AI-Powered Fitness Assistant & Startup" loading="lazy">
+            <a href="https://github.com/premkumar777-sys/AI-Computer-Vision-Project" target="_blank" rel="noopener">
+              <img src="assets/computervision.jpg" alt="Computer vision projects with OpenCV and MediaPipe" loading="lazy">
             </a>
           </div>
           <div class="project-info">
-            <span class="project-tag">Startup • AI & Fitness</span>
-            <h3 class="project-name"><a href="https://www.smartfitai.in" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SmartFitAI <span style="font-size: 0.8em; opacity: 0.7;">↗</span></a></h3>
-            <p class="project-sub">AI-powered fitness assistant serving 12,000+ users with personalized exercise guidance, workout planning, nutrition support, and nearby gym discovery.</p>
+            <span class="project-tag">Computer Vision</span>
+            <h3 class="project-name"><a href="https://github.com/premkumar777-sys/AI-Computer-Vision-Project" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Gesture-Controlled Mouse <span style="font-size: 0.8em; opacity: 0.7;">↗</span></a></h3>
+            <p class="project-sub">Move the cursor and left-click with hand gestures in front of a webcam. Built with Python, OpenCV and MediaPipe.</p>
           </div>
         </article>
+
       </div>
     </section>
 
@@ -2155,71 +2199,38 @@
         
         <div class="scale-header">
           <div class="scale-title-wrap">
-            <h2 class="scale-title-line">READY TO</h2>
-            <h2 class="scale-title-line grow-text">BUILD</h2>
+            <h2 class="scale-title-line">LET'S</h2>
+            <h2 class="scale-title-line grow-text">TALK</h2>
           </div>
 
           <div class="scale-header-right">
-            <span class="talk-badge">[ LET'S TALK ]</span>
-            <h3 class="scale-subhead">& SCALE YOUR<br>VENTURE?</h3>
+            <span class="talk-badge">[ OPEN TO WORK ]</span>
+            <h3 class="scale-subhead">INTERNSHIPS AND<br>FULL-TIME ROLES</h3>
           </div>
         </div>
 
-        <form class="scale-form" onsubmit="event.preventDefault(); alert('Thank you PremKumar! Your project inquiry has been received.');">
+        <form class="scale-form" id="contact-form">
           <div class="form-grid">
-            
-            <!-- Row 1 -->
-            <div class="form-group scroll-anim delay-1">
+            <div class="form-group">
               <label for="form-name">YOUR NAME*</label>
-              <input type="text" id="form-name" name="name" placeholder="John Doe" required>
+              <input type="text" id="form-name" name="name" autocomplete="name" required>
             </div>
-
-            <div class="form-group scroll-anim delay-1">
-              <label for="form-number">YOUR NUMBER*</label>
-              <input type="tel" id="form-number" name="number" placeholder="+1 (555) 000-0000" required>
+            <div class="form-group">
+              <label for="form-company">COMPANY</label>
+              <input type="text" id="form-company" name="company" autocomplete="organization">
             </div>
-
-            <!-- Row 2 -->
-            <div class="form-group scroll-anim delay-2">
-              <label for="form-email">YOUR EMAIL*</label>
-              <input type="email" id="form-email" name="email" placeholder="john@venture.com" required>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label for="form-message">MESSAGE*</label>
+              <input type="text" id="form-message" name="message" placeholder="The role or project you have in mind" required>
             </div>
-
-            <div class="form-group scroll-anim delay-2">
-              <label for="form-business-time">WHAT VENTURE OR STARTUP ARE YOU BUILDING?</label>
-              <input type="text" id="form-business-time" name="business-time" placeholder="e.g. AI SaaS, FinTech, E-Commerce platform">
-            </div>
-
-            <!-- Row 3 -->
-            <div class="form-group scroll-anim delay-3">
-              <label for="form-challenge">PRIMARY TECHNICAL NEED?</label>
-              <input type="text" id="form-challenge" name="challenge" placeholder="Full-Stack Dev, Security Audit, AI Automation, UI/UX, MVP...">
-            </div>
-
-            <div class="form-group scroll-anim delay-3">
-              <label for="form-marketing-spend">TARGET TIMELINE OR SPEED REQUIREMENT?</label>
-              <input type="text" id="form-marketing-spend" name="marketing-spend" placeholder="e.g. 2-week sprint, 1 month, immediate">
-            </div>
-
-            <!-- Row 4 -->
-            <div class="form-group scroll-anim delay-4">
-              <label for="form-revenue">WHAT IS YOUR BIGGEST TECHNICAL BOTTLENECK?</label>
-              <input type="text" id="form-revenue" name="revenue" placeholder="Architecture, security vulnerability, scaling, automation...">
-            </div>
-
-            <div class="form-group scroll-anim delay-4">
-              <label for="form-paid-ads">PROJECT OVERVIEW OR ADDITIONAL DETAILS</label>
-              <input type="text" id="form-paid-ads" name="paid-ads" placeholder="Brief summary of your vision, tech stack, or requirements...">
-            </div>
-
           </div>
-
-          <div class="form-submit-row scroll-anim delay-4">
+          <div class="form-submit-row">
             <button type="submit" class="btn-pill scale-btn-submit">
-              Send Project Brief
+              Write the email
               <span class="btn-pill-icon">→</span>
             </button>
           </div>
+          <p class="form-note">This opens your email app with the message filled in. You can also write to <a href="mailto:eslavathpremkumar17@gmail.com">eslavathpremkumar17@gmail.com</a> or <a href="https://www.linkedin.com/in/prem-kumar-eslavath-bb8013328/" target="_blank" rel="noopener">message me on LinkedIn</a>.</p>
         </form>
 
       </div>
@@ -2231,13 +2242,13 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-copy">
-        © 2026 PremKumar. Engineered with precision, discipline & vision.
+        © 2026 Prem Kumar Eslavath
       </div>
       <div class="footer-links">
         <a href="#hero">Back to top ↑</a>
-        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://x.com" target="_blank" rel="noopener">Twitter / X</a>
+        <a href="https://github.com/premkumar777-sys" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/prem-kumar-eslavath-bb8013328/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:eslavathpremkumar17@gmail.com">Email</a>
       </div>
     </div>
   </footer>
@@ -2247,6 +2258,7 @@
        300-FRAME SMOOTH SCROLL SCRUBBING ENGINE
        ======================================================== */
     const TOTAL_FRAMES = 300;
+    const READY_FRAMES = 24; // show the page after this many; the rest load in the background
     const canvas = document.getElementById('canvas');
     const ctx = canvas.getContext('2d');
     const loader = document.getElementById('loader');
@@ -2343,7 +2355,7 @@
 
         img.onload = () => {
           loadedCount++;
-          const percent = Math.floor((loadedCount / TOTAL_FRAMES) * 100);
+          const percent = Math.min(100, Math.floor((loadedCount / READY_FRAMES) * 100));
           loaderPercent.textContent = `Loading ${percent}%`;
           loaderFill.style.width = `${percent}%`;
 
@@ -2352,7 +2364,7 @@
             resizeCanvas();
           }
 
-          if (loadedCount === TOTAL_FRAMES) {
+          if (loadedCount === READY_FRAMES) {
             setTimeout(() => {
               loader.classList.add('hidden');
             }, 200);
@@ -2361,7 +2373,7 @@
 
         img.onerror = () => {
           loadedCount++;
-          if (loadedCount === TOTAL_FRAMES) {
+          if (loadedCount === READY_FRAMES) {
             loader.classList.add('hidden');
           }
         };
@@ -2388,6 +2400,16 @@
 
     document.querySelectorAll('.scroll-anim').forEach((el) => {
       revealObserver.observe(el);
+    });
+
+    // Contact form: opens the visitor's email app with the message filled in
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const name = f.get('name').trim();
+      const company = f.get('company').trim();
+      const subject = `Portfolio message from ${name}${company ? ` (${company})` : ''}`;
+      window.location.href = `mailto:eslavathpremkumar17@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(f.get('message').trim())}`;
     });
 
     // Boot

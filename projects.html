@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects & Technical Archive — PremKumar</title>
+  <title>Projects | Prem Kumar Eslavath</title>
+  <meta name="description" content="Web, mobile, security and computer vision projects by Prem Kumar Eslavath.">
   
   <!-- Modern Clean Typography matching landing page -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -722,6 +723,15 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Keep the side spacing that the section padding rules reset */
+    .projects-grid-section.container,
+    .capabilities-section.container {
+      padding-left: clamp(16px, 2.5vw, 40px);
+      padding-right: clamp(16px, 2.5vw, 40px);
+    }
+    .pill-tag { width: fit-content; }
+    img[src$="hsga.jpg"] { object-fit: contain !important; background: #0f2537; }
   </style>
 </head>
 <body>
@@ -735,13 +745,13 @@
   <header class="navbar">
     <a href="index.html#hero" class="nav-brand">
       <span></span>
-      PremKumar
+      Prem Kumar
     </a>
     <ul class="nav-links">
       <li><a href="index.html#hero">Home</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#workflow">Workflow</a></li>
-      <li><a href="index.html#experience">Track Record</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
       <li><a href="index.html#palette">Stack</a></li>
       <li><a href="projects.html" class="active">Projects</a></li>
       <li><a href="index.html#contact">Contact</a></li>
@@ -760,19 +770,18 @@
     <section class="projects-hero container">
       <div class="projects-hero-inner">
         <h1 class="hero-heading scroll-anim">
-          Curated Systems & Technical Architecture
+          Projects
         </h1>
 
         <p class="hero-subtext scroll-anim delay-2">
-          An exhaustive portfolio of production full-stack platforms, penetration testing toolkits, autonomous AI agents, algorithmic visualizers, and fitness tracking systems.
+          Web, mobile, security and computer vision work, including a client platform and an app with 3,800+ registered users.
         </p>
 
         <!-- Interactive Category Filter Chips -->
         <div class="filter-bar scroll-anim delay-3">
-          <button class="filter-btn" data-filter="fullstack">Full-Stack & Systems (2)</button>
-          <button class="filter-btn" data-filter="security">Cybersecurity & Audits (1)</button>
-          <button class="filter-btn" data-filter="ai">AI & Automation (1)</button>
-          <button class="filter-btn" data-filter="fitness">Fitness & UI/UX (2)</button>
+          <button class="filter-btn" data-filter="fullstack">Web and Mobile (3)</button>
+          <button class="filter-btn" data-filter="security">Security (1)</button>
+          <button class="filter-btn" data-filter="ai">AI and Computer Vision (2)</button>
         </div>
       </div>
     </section>
@@ -782,92 +791,49 @@
          ======================================================== -->
     <section class="projects-grid-section container">
       <div class="section-counter scroll-anim">
-        SHOWCASING 6 PRODUCTION CASE STUDIES
+        6 PROJECTS
       </div>
 
       <div class="projects-main-grid">
         
-        <!-- Project 1: Secure Authentication -->
-        <article class="project-card-full scroll-anim delay-1" data-category="security">
+        <!-- HSGA Telangana -->
+        <article class="project-card-full scroll-anim delay-1" data-category="fullstack">
           <div class="card-thumb-wrap">
-            <a href="https://github.com/premkumar777-sys/SecureAuthentication" target="_blank" rel="noopener">
-              <img src="assets/secureauth.jpg" alt="Secure Authentication Security Architecture" loading="lazy">
-            </a>
+            <img src="assets/hsga.jpg" alt="Design preview of the HSGA Telangana web portal and Android check-in screen, with sample data" loading="lazy">
           </div>
           <div class="card-meta-row">
-            <span class="card-category-tag">Cybersecurity & Auditing</span>
-            <span class="card-year">2026</span>
+            <span class="card-category-tag">Client Project</span>
+            <span class="card-year">In progress</span>
           </div>
           <div class="card-title-row">
-            <h3 class="card-project-title"><a href="https://github.com/premkumar777-sys/SecureAuthentication" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Secure Authentication</a></h3>
-            <a href="https://github.com/premkumar777-sys/SecureAuthentication" target="_blank" rel="noopener" class="card-arrow" style="text-decoration: none;">↗</a>
+            <h3 class="card-project-title">HSGA Telangana Platform</h3>
           </div>
           <p class="card-project-desc">
-            Robust cryptographic authentication architecture engineered with token-based access control, salted hashing, and defense-in-depth session protection. Hardened against unauthorized privilege escalation, replay vectors, and OWASP credential vulnerabilities.
+            Web portal and Android app that helps a state scouting association manage schools, leaders, training, camps and finance. Image is a design preview with sample data.
           </p>
         </article>
 
-        <!-- Project 2: SOLDIER -->
-        <article class="project-card-full scroll-anim delay-2" data-category="ai">
-          <div class="card-thumb-wrap">
-            <a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener">
-              <img src="assets/soldier.jpg" alt="SOLDIER AI Command Center" loading="lazy">
-            </a>
-          </div>
-          <div class="card-meta-row">
-            <span class="card-category-tag">AI & Automation</span>
-            <span class="card-year">2026</span>
-          </div>
-          <div class="card-title-row">
-            <h3 class="card-project-title"><a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SOLDIER</a></h3>
-            <a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener" class="card-arrow" style="text-decoration: none;">↗</a>
-          </div>
-          <p class="card-project-desc">
-            AI-powered personal command center that unifies productivity, project management, finance, fitness, and personal development. Powered by JARVIS, it enables intelligent conversations, voice assistance, data-driven insights, and workflow automation.
-          </p>
-        </article>
-
-        <!-- Project 3: LuckyGlamours -->
-        <article class="project-card-full scroll-anim delay-3" data-category="fullstack">
-          <div class="card-thumb-wrap">
-            <a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener">
-              <img src="assets/luckyglamours.jpg" alt="Lucky Glamours Full Stack Platform" loading="lazy">
-            </a>
-          </div>
-          <div class="card-meta-row">
-            <span class="card-category-tag">Full-Stack Platform</span>
-            <span class="card-year">2026</span>
-          </div>
-          <div class="card-title-row">
-            <h3 class="card-project-title"><a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">LuckyGlamours</a></h3>
-            <a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener" class="card-arrow" style="text-decoration: none;">↗</a>
-          </div>
-          <p class="card-project-desc">
-            Digital platform built to establish and grow a beauty and lifestyle brand by bringing professional beauty services, bridal and event makeup, beauty training, and handmade natural products together in one place.
-          </p>
-        </article>
-
-        <!-- Project 4: SmartFitAI -->
-        <article class="project-card-full scroll-anim delay-1" data-category="fitness">
+        <!-- SmartFitAI -->
+        <article class="project-card-full scroll-anim delay-1" data-category="fullstack">
           <div class="card-thumb-wrap">
             <a href="https://www.smartfitai.in" target="_blank" rel="noopener">
               <img src="assets/smartfitai.jpg" alt="SmartFitAI Fitness Startup" loading="lazy">
             </a>
           </div>
           <div class="card-meta-row">
-            <span class="card-category-tag">Startup • AI & Fitness</span>
+            <span class="card-category-tag">AI Fitness App</span>
             <span class="card-year">2026</span>
           </div>
           <div class="card-title-row">
-            <h3 class="card-project-title"><a href="https://www.smartfitai.in" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SmartFitAI</a></h3>
+            <h3 class="card-project-title"><a href="https://www.smartfitai.in" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SmartFit AI</a></h3>
             <a href="https://www.smartfitai.in" target="_blank" rel="noopener" class="card-arrow" style="text-decoration: none;">↗</a>
           </div>
           <p class="card-project-desc">
-            AI-powered fitness assistant serving 12,000+ users with personalized exercise guidance and workout planning. Delivers adaptive training, nutrition support, nearby gym discovery, and intelligent gesture-based recommendations.
+            AI fitness app with 3,800+ registered users. I built and deployed the platform, added payments and kept it running as traffic grew past its hosting limit.
           </p>
         </article>
 
-        <!-- Project 5: AI Computer Vision Projects -->
+        <!-- AI Computer Vision Projects -->
         <article class="project-card-full scroll-anim delay-2" data-category="ai">
           <div class="card-thumb-wrap">
             <a href="https://github.com/premkumar777-sys/AI-Computer-Vision-Project" target="_blank" rel="noopener">
@@ -875,7 +841,7 @@
             </a>
           </div>
           <div class="card-meta-row">
-            <span class="card-category-tag">AI & Automation</span>
+            <span class="card-category-tag">Computer Vision</span>
             <span class="card-year">2026</span>
           </div>
           <div class="card-title-row">
@@ -883,25 +849,67 @@
             <a href="https://github.com/premkumar777-sys/AI-Computer-Vision-Project" target="_blank" rel="noopener" class="card-arrow" style="text-decoration: none;">↗</a>
           </div>
           <p class="card-project-desc">
-            A collection of real-time Computer Vision architectures built with Python, OpenCV, and MediaPipe for low-latency visual intelligence. Features spatial hand tracking, facial landmark mapping, pose estimation, and gesture-driven interaction systems.
+            Gesture-controlled mouse, air drawing, finger counting, and face and body tracking. Runs in real time from a webcam with Python, OpenCV and MediaPipe.
           </p>
         </article>
 
-        <!-- Project 6: AlgoMatrix Visualizer -->
-        <article class="project-card-full scroll-anim delay-3" data-category="fullstack">
+        <!-- Secure Authentication -->
+        <article class="project-card-full scroll-anim delay-1" data-category="security">
           <div class="card-thumb-wrap">
-            <img src="assets/project6.jpg" alt="AlgoMatrix DSA Profiler & Visualizer" loading="lazy">
+            <a href="https://github.com/premkumar777-sys/SecureAuthentication" target="_blank" rel="noopener">
+              <img src="assets/secureauth.jpg" alt="Secure Authentication Security Architecture" loading="lazy">
+            </a>
           </div>
           <div class="card-meta-row">
-            <span class="card-category-tag">DSA & Algorithmic Systems</span>
-            <span class="card-year">2024</span>
+            <span class="card-category-tag">Security</span>
+            <span class="card-year">2026</span>
           </div>
           <div class="card-title-row">
-            <h3 class="card-project-title">AlgoMatrix Visualizer</h3>
-            <span class="card-arrow">↗</span>
+            <h3 class="card-project-title"><a href="https://github.com/premkumar777-sys/SecureAuthentication" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Secure Authentication</a></h3>
+            <a href="https://github.com/premkumar777-sys/SecureAuthentication" target="_blank" rel="noopener" class="card-arrow" style="text-decoration: none;">↗</a>
           </div>
           <p class="card-project-desc">
-            High-performance algorithmic workbench providing real-time Big-O computational complexity profiling, dynamic tree balancing, and graph traversal step-debugging.
+            Sign-in system with token-based access, salted password hashing and session protection.
+          </p>
+        </article>
+
+        <!-- SOLDIER -->
+        <article class="project-card-full scroll-anim delay-2" data-category="ai">
+          <div class="card-thumb-wrap">
+            <a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener">
+              <img src="assets/soldier.jpg" alt="SOLDIER AI Command Center" loading="lazy">
+            </a>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-category-tag">AI</span>
+            <span class="card-year">2026</span>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-project-title"><a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">SOLDIER</a></h3>
+            <a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener" class="card-arrow" style="text-decoration: none;">↗</a>
+          </div>
+          <p class="card-project-desc">
+            AI personal dashboard for tasks, projects, money and fitness, with chat and voice help.
+          </p>
+        </article>
+
+        <!-- LuckyGlamours -->
+        <article class="project-card-full scroll-anim delay-3" data-category="fullstack">
+          <div class="card-thumb-wrap">
+            <a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener">
+              <img src="assets/luckyglamours.jpg" alt="Lucky Glamours Full Stack Platform" loading="lazy">
+            </a>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-category-tag">Website</span>
+            <span class="card-year">2026</span>
+          </div>
+          <div class="card-title-row">
+            <h3 class="card-project-title"><a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">LuckyGlamours</a></h3>
+            <a href="https://lucky-glamours.vercel.app/" target="_blank" rel="noopener" class="card-arrow" style="text-decoration: none;">↗</a>
+          </div>
+          <p class="card-project-desc">
+            Website for my sister’s beauty business, covering services, training, handmade soaps and oils. Built in two days with Pambi Karthikeya.
           </p>
         </article>
 
@@ -915,51 +923,48 @@
       <div class="container spotlight-grid">
         
         <div class="spotlight-left-media scroll-anim">
-          <a href="https://soldier-omega.vercel.app/" target="_blank" rel="noopener">
-            <img src="assets/soldier.jpg" alt="SOLDIER AI Command Center Spotlight">
-          </a>
-          <div class="spotlight-badge-overlay">FLAGSHIP AI SPOTLIGHT</div>
+          <img src="assets/hsga.jpg" alt="Design preview of the HSGA Telangana platform with sample data">
+          <div class="spotlight-badge-overlay">CLIENT PROJECT</div>
         </div>
 
         <div class="spotlight-content scroll-anim delay-1">
           <div class="pill-tag">
             <span class="tag-dot"></span>
-            CASE STUDY SPOTLIGHT
+            IN PROGRESS
           </div>
 
           <h2 class="spotlight-title">
-            The Architecture of Unified Intelligence: SOLDIER Command Center
+            HSGA Telangana: one platform for a state scouting association
           </h2>
 
           <p class="spotlight-lead">
-            SOLDIER is an AI-powered personal command center that unifies productivity, project management, finance, fitness, and personal development into a connected ecosystem. Powered by JARVIS, it enables real-time conversational intelligence, voice assistance, and end-to-end workflow automation.
+            I am building the web portal and Android app end to end, working directly with the state leadership. Each person sees only the data for their role and area, and the database checks this on every request.
           </p>
 
-          <!-- Verified Performance Metrics -->
           <div class="spotlight-metrics-grid">
             <div class="metric-item">
-              <span class="metric-value">100%</span>
-              <span class="metric-label">Automated Task Orchestration</span>
+              <span class="metric-value">46</span>
+              <span class="metric-label">Tables with Row Level Security</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value">&lt;50ms</span>
-              <span class="metric-label">JARVIS Voice Telemetry</span>
+              <span class="metric-value">82%</span>
+              <span class="metric-label">Faster dashboard in load testing</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value">5-in-1</span>
-              <span class="metric-label">Unified Command Modules</span>
+              <span class="metric-value">1,500</span>
+              <span class="metric-label">Sample members in the load test</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value">24/7</span>
-              <span class="metric-label">Autonomous Ecosystem Sync</span>
+              <span class="metric-value">2</span>
+              <span class="metric-label">Apps: web portal and Android</span>
             </div>
           </div>
 
           <div class="spotlight-tags-row">
-            <span class="tag-chip">JARVIS AI Core</span>
-            <span class="tag-chip">Voice Assistance</span>
-            <span class="tag-chip">Workflow Automation</span>
-            <span class="tag-chip">Multi-Agent Ecosystem</span>
+            <span class="tag-chip">React</span>
+            <span class="tag-chip">React Native</span>
+            <span class="tag-chip">Supabase</span>
+            <span class="tag-chip">PostgreSQL</span>
           </div>
         </div>
 
@@ -973,44 +978,40 @@
       <div class="capabilities-header scroll-anim">
         <div class="pill-tag">
           <span class="tag-dot"></span>
-          CAPABILITIES & METHODOLOGY
+          WHAT I DO
         </div>
         <h2 class="capabilities-title">
-          Bridging Full-Stack Engineering, Security, AI & Relentless Execution
+          Build it, secure it, keep it running
         </h2>
       </div>
 
       <div class="capabilities-grid">
         
         <div class="capability-card scroll-anim delay-1">
-          <span class="capability-num">01 / DISCIPLINE</span>
-          <h3 class="capability-name">Full-Stack Architecture</h3>
+          <h3 class="capability-name">Web apps</h3>
           <p class="capability-desc">
-            End-to-end web engineering, distributed cloud systems, high-throughput microservice APIs, and relational/NoSQL database performance.
+            Websites and admin portals with React, Next.js and TypeScript.
           </p>
         </div>
 
         <div class="capability-card scroll-anim delay-2">
-          <span class="capability-num">02 / DISCIPLINE</span>
-          <h3 class="capability-name">Cybersecurity & Hacking</h3>
+          <h3 class="capability-name">Mobile apps</h3>
           <p class="capability-desc">
-            Offensive penetration testing, threat vector modeling, vulnerability remediation, hardened API endpoints, and defense-in-depth infrastructure protocols.
+            Android apps with React Native and Expo, sharing one backend with the web app.
           </p>
         </div>
 
         <div class="capability-card scroll-anim delay-3">
-          <span class="capability-num">03 / DISCIPLINE</span>
-          <h3 class="capability-name">AI Assistants & Automation</h3>
+          <h3 class="capability-name">Application security</h3>
           <p class="capability-desc">
-            Autonomous LLM agent workflows, prompt engineering, vector databases, and custom automation scripts that eliminate bottlenecks and scale productivity.
+            Role-based access, Row Level Security and audit logs, so people see only what they should.
           </p>
         </div>
 
         <div class="capability-card scroll-anim delay-4">
-          <span class="capability-num">04 / DISCIPLINE</span>
-          <h3 class="capability-name">DSA & Mental Discipline</h3>
+          <h3 class="capability-name">Computer vision</h3>
           <p class="capability-desc">
-            Rooted in advanced Data Structures & Algorithms, high-velocity startup execution, and rigorous physical fitness and self-improvement habits.
+            Real-time hand, face and body tracking with Python, OpenCV and MediaPipe.
           </p>
         </div>
 
@@ -1019,20 +1020,20 @@
       <!-- Verified Commercial Impact Banner -->
       <div class="impact-banner scroll-anim delay-2">
         <div class="impact-stat">
-          <span class="impact-number">100+</span>
-          <span class="impact-text">Production Systems Built & Hardened</span>
+          <span class="impact-number">3,800+</span>
+          <span class="impact-text">Registered users on SmartFit AI</span>
         </div>
         <div class="impact-stat">
-          <span class="impact-number">500+</span>
-          <span class="impact-text">Algorithmic DSA Problems Solved</span>
+          <span class="impact-number">1,500+</span>
+          <span class="impact-text">Participants at a live hackathon I ran tech for</span>
         </div>
         <div class="impact-stat">
-          <span class="impact-number">99.9%</span>
-          <span class="impact-text">Defense Posture & Service Reliability</span>
+          <span class="impact-number">230+</span>
+          <span class="impact-text">Teams on that platform</span>
         </div>
         <div class="impact-stat">
-          <span class="impact-number">10x</span>
-          <span class="impact-text">Workflow Acceleration via Custom AI</span>
+          <span class="impact-number">1st</span>
+          <span class="impact-text">Place at Hackforge, a national hackathon</span>
         </div>
       </div>
     </section>
@@ -1043,13 +1044,13 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-copy">
-        © 2026 PremKumar. Engineered with precision, discipline & vision.
+        © 2026 Prem Kumar Eslavath
       </div>
       <div class="footer-links">
         <a href="#top">Back to top ↑</a>
-        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://x.com" target="_blank" rel="noopener">Twitter / X</a>
+        <a href="https://github.com/premkumar777-sys" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/prem-kumar-eslavath-bb8013328/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:eslavathpremkumar17@gmail.com">Email</a>
       </div>
     </div>
   </footer>
